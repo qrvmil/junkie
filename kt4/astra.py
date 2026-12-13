@@ -87,33 +87,44 @@ def calibrate(path):
     print("Authored controls:", sum(matches), "/", len(matches))
 
 
-def collect(source):
+def collect(source, heldout=None):
     protocol = json.loads((source / "protocol.json").read_text())
-    if protocol["stage"] != "dev" or protocol["split"] != "dev":
-        raise ValueError("Only public dev results are eligible")
+    if heldout is not None:
+        from .heldout_compare import INPUT_HASH, ORDER
+        from .experiment import verify_snapshot
+        if (protocol["split"] != "holdout" or protocol["input_sha256"] != INPUT_HASH
+                or protocol["order"] != [list(x) for x in ORDER]):
+            raise ValueError("Expected frozen holdout run")
+        cases = verify_snapshot(ROOT / "eval", heldout)
+    elif protocol["split"] == "dev" and protocol["stage"] == "dev":
+        cases = read_jsonl(ROOT / "eval/queries/dev.jsonl")
+    else:
+        raise ValueError("Specify the matching evaluation split")
     documents = read_jsonl(ROOT / "eval/documents.jsonl")
     env = json.loads((ROOT / "eval/fixtures/environment.json").read_text())
-    cases = read_jsonl(ROOT / "eval/queries/dev.jsonl")
     by_series, unique = {}, {}
     for arm, repeat in protocol["order"]:
         series = f"{arm}-{repeat:02d}"
         folder = source / series
-        if read_jsonl(folder / "cases.jsonl") != cases:
+        if heldout is None and read_jsonl(folder / "cases.jsonl") != cases:
             raise ValueError("Expected the frozen open set")
-        tasks = build_tasks(cases, read_jsonl(folder / "search.jsonl"), documents, env)
+        predictions = read_jsonl(folder / "search.jsonl")
+        if [r["id"] for r in predictions] != [c["id"] for c in cases]:
+            raise ValueError("Missing or reordered predictions")
+        tasks = build_tasks(cases, predictions, documents, env)
         by_series[series] = tasks
         for task in tasks:
             unique[task["judge_input_sha256"]] = task["judge_input"]
     return by_series, unique
 
 
-def judge(source, output, controls):
+def judge(source, output, controls, *, heldout=None):
     config = identity()
     calibration = json.loads(controls.read_text())
     if (any(calibration[k] != v for k, v in config.items())
             or calibration["correct"] != calibration["total"] or calibration["total"] != 18):
         raise ValueError("Calibrate this CLI and rubric before scoring")
-    by_series, unique = collect(source)
+    by_series, unique = collect(source, heldout)
     output.mkdir(mode=0o700, parents=True, exist_ok=True)
     keys = sorted(unique)
     judgments = {}
@@ -152,10 +163,16 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--calibrate", action="store_true")
     mode.add_argument("--dev", type=Path)
+    mode.add_argument("--holdout", type=Path)
+    parser.add_argument("--cases", type=Path)
     args = parser.parse_args()
+    if bool(args.holdout) != bool(args.cases):
+        parser.error("--holdout and --cases must be specified together")
+    os.umask(0o077)
     if args.calibrate:
         if args.calibration.exists():
             parser.error("Choose a fresh output")
         calibrate(args.calibration)
     else:
-        judge(args.dev, args.dev.parent / "judge", args.calibration)
+        source = args.dev or args.holdout
+        judge(source, source.parent / "judge", args.calibration, heldout=args.cases)

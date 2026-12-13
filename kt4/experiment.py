@@ -9,6 +9,7 @@ import subprocess
 from zipfile import ZipFile
 
 from eval.kt3.common import read_jsonl
+from junkie.archive import build_archive
 from junkie.openrouter import OpenRouterClient, local_key
 from junkie.run import ROOT, run_once, write_json
 from junkie.service import Service, QUERY_PROMPT, METADATA_PROMPT, CHOOSE_PROMPT
@@ -102,6 +103,15 @@ def main():
                 "arms": list(variants), "versions": versions, "structured": structured,
                 "max_calls": args.max_calls, "budget_usd": args.budget_usd,
                 "lock_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest()}
+    # The runner clones each fixture before use. Cache only the pristine snapshots.
+    archives = {}
+
+    def archive_factory(root, documents, fixture):
+        identity = json.dumps([documents, fixture], sort_keys=True)
+        if identity not in archives:
+            archives[identity] = build_archive(root, documents, fixture)
+        return archives[identity]
+
     args.heldout = verify_snapshot(EVAL, args.full)
     if args.full:
         protocol["heldout_sha256"] = hashlib.sha256(args.full.read_bytes()).hexdigest()
@@ -115,20 +125,23 @@ def main():
                 offset = (repeat - 1) % len(order)
                 for label in order[offset:] + order[:offset]:
                     args.variant, args.query_prompt, enhanced = variants[label]
-                    args.experiment = {"arm": label, "workers": args.workers, "filename_retry": enhanced, "verify_choice": enhanced,
+                    args.experiment = {"reuse_fixture_indexes": True, "arm": label, "workers": args.workers, "filename_retry": enhanced, "verify_choice": enhanced,
                                        "structured": structured, "prompt_versions": versions}
                     factory = partial(Service, filename_retry=enhanced, verify_choice=enhanced,
                                       query_prompt=args.query_prompt or QUERY_PROMPT)
                     series = f"{label}-{repeat:02d}"
                     with run_scope(series):
-                        report = run_once(args, args.output / series, repeat, client, service_factory=factory)
+                        report = run_once(args, args.output / series, repeat, client,
+                                          archive_factory=archive_factory, service_factory=factory)
                     print(series, "saved", flush=True)
                     if any(c.get("error_code") in {"cost_budget_exhausted", "model_call_budget_exhausted"}
                            for name in ("search", "clean", "ingestion", "messages")
                            for c in read_jsonl(args.output / series / (name + ".jsonl"))):
                         raise RuntimeError("Budget exhausted. The experiment is incomplete.")
                     if report["cost"]["search"]["unknown_cost"]:
-                        raise RuntimeError("Incomplete provider billing. Check the API ledger.")
+                        print("Incomplete provider billing. Retaining reserved charges.", flush=True)
+                    if args.variant == "Junkie" and not report["latency"]["search"]["measured"]:
+                        raise RuntimeError("No successful model responses. Stopping.")
         from .dashboard import summarize
         from .report import markdown
         summary = summarize(args.output)

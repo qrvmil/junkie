@@ -271,3 +271,12 @@ class Observability(unittest.TestCase):
                 self.assertEqual(sorted(executor.map(send, range(4))), [0, 1, 1, 1])
         self.assertAlmostEqual(client.accounted_spend_usd, .03)
         self.assertEqual(len(client.calls), 3)
+
+    def test_batch_cap_covers_every_paid_stage(self):
+        from kt4.batch import commands
+        request = {"cap_usd": 3, "mode": "both", "dev_usd": .7, "ablation_usd": 2.26}
+        jobs = list(commands(request))
+        self.assertEqual(len([j for j in jobs if j[0] == "kt4.experiment"]), 2)
+        for key, value in [("ablation_usd", 2.27), ("cap_usd", 4), ("dev_usd", -1), ("mode", "full")]:
+            with self.assertRaises(ValueError):
+                list(commands(dict(request, **{key: value})))

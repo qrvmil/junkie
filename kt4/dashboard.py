@@ -4,6 +4,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 from statistics import fmean, pstdev
+from zipfile import ZipFile
 
 from rich.console import Console
 from rich.table import Table
@@ -16,7 +17,12 @@ DATASETS = ("all", "search", "dev", "holdout", "clean", "ingestion", "scenarios"
 
 def traces(path):
     groups = defaultdict(list)
-    for row in read_jsonl(path / "spans.jsonl"):
+    if path.is_file():
+        with ZipFile(path) as archive:
+            rows = [json.loads(line) for line in archive.open("spans.jsonl")]
+    else:
+        rows = read_jsonl(path / "spans.jsonl")
+    for row in rows:
         groups[row["trace_id"]].append(row)
     result = {}
     for key, group in groups.items():
@@ -40,6 +46,14 @@ def responses(directory):
 
 def observations(path):
     groups = traces(path)
+    if path.is_file():
+        with ZipFile(path) as archive:
+            for row in json.loads(archive.read("observations.json")):
+                root, spans = groups.pop(row["id"])
+                yield {**root["attributes"], **row, "spans": spans}
+        if groups:
+            raise ValueError("Unmatched trace IDs in snapshot")
+        return
     protocol = json.loads((path / "protocol.json").read_text())
     for arm in protocol["arms"]:
         for repeat in range(1, protocol["repeat"] + 1):
@@ -196,6 +210,8 @@ def main():
         if not group:
             parser.error("Unknown trace ID")
         console.print_json(data=group[1])
+        if args.details and args.path.is_file():
+            parser.error("Private data is unavailable in a dashboard snapshot")
         if args.details:
             directory = args.path / group[0]["attributes"]["series"]
             private = next(r for _, r in responses(directory) if r["trace_id"] == args.trace)

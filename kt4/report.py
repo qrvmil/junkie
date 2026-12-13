@@ -4,7 +4,7 @@ from .dashboard import fmt
 
 def markdown(summary, protocol):
     lines = ["# Junkie · КТ4", "",
-             f"Код `{protocol['git']}`, модель `{protocol['model']}`, повторов на вариант — {protocol['repeat']}.",
+             f"Код `{protocol['git']}`, модель `{protocol['model'] or 'без LLM'}`, повторов на вариант — {protocol['repeat']}.",
              "Выборка включает holdout 1.2.0 на общем корпусе." if protocol["split"] == "full"
              else "Только открытая выборка. Для итоговой оценки нужен holdout.", "",
              "## Качество и бюджеты", "",

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разметка метаданных · Junkie</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/ui/style.css">
+  <script defer src="/ui/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/mark.svg" alt="" width="34">Junkie</div>
+  <h1>Проверка метаданных</h1>
+  <div class="progress"><strong id="count"></strong><progress id="done" aria-label="Общий прогресс"></progress></div>
+  <input id="author" aria-label="Имя проверяющего" placeholder="Имя проверяющего" maxlength="96" autocomplete="name" required>
+  <button id="export" disabled title="Доступно после проверки всех значений">↓ Экспорт ZIP</button>
+</header>
+<div id="notice" role="status" hidden></div>
+<main>
+  <section class="source">
+    <div class="top">
+      <label for="doc">Исходный документ</label>
+      <div class="file"><select id="doc"></select><a id="download" download title="Скачать оригинал" aria-label="Скачать оригинал">↓</a></div>
+      <div class="switch"><button id="quotes">Фрагменты</button><button id="text">Весь текст</button></div>
+    </div>
+    <div id="fragments" class="scroll"></div>
+    <div id="reader" hidden><input id="search" type="search" placeholder="Поиск по тексту" aria-label="Поиск по тексту"><div id="units" class="scroll"></div></div>
+  </section>
+  <section class="review">
+    <div class="top">
+      <div class="row"><label for="pick">Слепая оценка</label><span id="status"></span></div>
+      <div id="tabs" class="switch"></div>
+      <select id="pick" aria-label="Вариант для проверки"></select>
+    </div>
+    <div class="scroll" id="body">
+      <div id="value"></div>
+      <div id="rubric"></div>
+      <div id="tag" hidden>
+        <label for="concept">Общее понятие для синонимов</label>
+        <input id="concept" list="suggestions" placeholder="Выберите или введите понятие" maxlength="240">
+        <datalist id="suggestions"></datalist>
+        <div id="conceptList" class="chips"></div>
+      </div>
+      <fieldset><legend id="question"></legend>
+        <div class="choice">
+          <button id="yes" aria-pressed="false">✓ Да <kbd>1</kbd></button>
+          <button id="no" aria-pressed="false">× Нет <kbd>2</kbd></button>
+        </div>
+      </fieldset>
+      <label for="reason">Обоснование по источнику</label>
+      <textarea id="reason" placeholder="Укажите, что подтверждает оценку. Можно вставить цитату из фрагментов." rows="3" maxlength="3000"></textarea>
+      <div id="draft" aria-live="polite"></div>
+      <div id="conflict" hidden><p id="previous"></p><button id="restore">Мой черновик</button><button id="fresh">Сохранённая оценка</button></div>
+      <details><summary>Как проверять</summary>
+        <p>Проверьте смысл, дословное совпадение не нужно. Если значение искажает источник или упускает обязательное, выберите «Нет» и объясните почему.</p>
+        <p>Для каждого тега укажите понятие, даже если тег ошибочен. Синонимы одного документа должны получить одинаковое понятие. Предложенные варианты не исчерпывают допустимые ответы.</p>
+        <p id="method"></p>
+        <p>1 / 2 — да / нет вне поля ввода. Ctrl или ⌘ + Enter — сохранить. Черновики остаются в этом браузере, подтверждённые решения сохраняются на компьютере. Экспорт станет доступен после последней оценки.</p>
+      </details>
+    </div>
+    <footer><button id="prev" title="Предыдущее значение">← Назад</button><button id="skip">Пропустить</button><button id="save">Сохранить и далее →</button></footer>
+  </section>
+</main>
+</body></html>

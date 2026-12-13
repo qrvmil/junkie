@@ -1,6 +1,7 @@
 """Recalculate the open comparison from recorded predictions and blind judge exports."""
 import argparse
 from collections import Counter, defaultdict
+import hashlib
 import json
 from pathlib import Path
 from statistics import fmean, pstdev
@@ -10,7 +11,7 @@ import numpy as np
 from eval.kt3.common import read_jsonl
 from eval.kt3.evaluate import evaluate
 from junkie.run import write_json
-from kt4.compare import ARMS, EVAL, LIMITS, schedule
+from kt4.compare import ARMS, EVAL, LIMITS, LUNA, schedule, summarize as summarize_calls
 from kt4.dashboard import summarize
 from kt4.targets import counts
 
@@ -68,11 +69,12 @@ def compare(source):
         raise ValueError("Unexpected protocol")
     dataset = read_jsonl(EVAL / "queries/dev.jsonl")
     telemetry = summarize(source)
-    result = dict(protocol=protocol, arms={}, paired={})
+    result = dict(protocol=protocol, arms={}, paired={}, categories={c["id"]: c["category"] for c in dataset})
     prompts = None
     for arm, (model, effort) in ARMS.items():
         by_id = defaultdict(list)
-        trials, all_calls = [], []
+        trials, all_calls, search_calls = [], [], []
+        outcomes = defaultdict(list)
         for i in range(1, 4):
             name = f"{arm}-{i:02d}"
             folder = source / name
@@ -83,6 +85,8 @@ def compare(source):
             if (run["prompts"] != prompts or run["git_commit"] != protocol["git"]
                     or config["dirty_worktree"] or config["reasoning_effort"] != effort
                     or run["model"] != model or config["arm"] != arm or config["repeat"] != i
+                    or run["temperature"] != (None if model == LUNA else 0)
+                    or config["limits"] != LIMITS or config["workers"] != 6
                     or read_jsonl(folder / "cases.jsonl") != dataset):
                 raise ValueError("Changed inputs or configuration: " + name)
             reviews = read_jsonl(source.parent / "judge" / (name + ".jsonl"))
@@ -94,7 +98,18 @@ def compare(source):
                 key = case["id"]
                 by_id[key].append(scores(report["cases"][key]))
             ledger = load(source / (name + ".json"))
+            if (summarize_calls(ledger["calls"]) != ledger["summary"]
+                    or any(c["model"] != model or c["reasoning_effort"] != effort for c in ledger["calls"])):
+                raise ValueError("Inconsistent ledger: " + name)
             all_calls.extend(ledger["calls"])
+            rows = read_jsonl(folder / "search.jsonl")
+            for row in rows:
+                search_calls.extend(row["llm_usage"]["calls"])
+                outcomes[row["id"]].append(row.get("error_code") or row.get("action"))
+            if trial["hits"] != sum(r[-1]["hit"] or 0 for r in by_id.values()):
+                raise ValueError("Inconsistent hit count")
+            if trial["with_useful_clarifications"] != sum(r[-1]["action"] for r in by_id.values()):
+                raise ValueError("Inconsistent action count")
             trial.update(telemetry=telemetry[arm]["search"]["trials"][i-1],
                          scenarios=report["checks"]["ScenarioSuccess"],
                          overflow=report["metrics"]["OverflowFullPassRate"],
@@ -114,9 +129,14 @@ def compare(source):
         result["arms"][arm] = dict(trials=trials, search=pooled, categories=categories, scores=per_case,
             strict=stats(strict), variation=telemetry[arm]["search"]["variation"],
             providers=dict(Counter(c.get("provider") or "unreported" for c in all_calls)),
+            action_changes={k:v for k,v in outcomes.items() if len(set(v)) > 1},
+            response_issues=dict(Counter(c["response_issue"] for c in all_calls if "response_issue" in c)),
+            search_calls=summarize_calls(search_calls),
+            search_reasoning_positive=sum(c.get("reasoning_tokens", 0) > 0 for c in search_calls),
             reasoning_positive=sum(c.get("reasoning_tokens", 0) > 0 for c in all_calls),
             tokens={k: sum(c.get(k) or 0 for c in all_calls)
                     for k in ("input_tokens", "output_tokens", "reasoning_tokens")})
+    result["prompts"] = {p["name"]: hashlib.sha256(p["text"].encode()).hexdigest() for p in prompts}
     for new, base in (("G1", "G0"), ("L1", "L0"), ("L0", "G0"), ("L1", "G1"), ("L1", "G0")):
         a, b = [result["arms"][x]["scores"] for x in (new, base)]
         result["paired"][new+"-"+base] = {m: paired(dataset, {k: (a[k][m] - b[k][m])/3

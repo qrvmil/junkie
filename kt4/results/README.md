@@ -1,5 +1,7 @@
 # КТ4 · Открытая выборка
 
+[Сравнение Gemini и Luna на четырёх режимах, 14 декабря](compare/README.md) · [Офлайн-отчёт](compare/report.html)
+
 ## Второй запуск в GitHub Actions
 
 [Прогон на 305d6b4](https://github.com/qrvmil/junkie/actions/runs/49117253824) · [Снимок дашборда](dev-02.zip) · [Проверка целей и расходы](metrics-02.json) · [Примеры для реплея](examples-02)

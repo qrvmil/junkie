@@ -41,6 +41,8 @@ class Filters(Strict):
 class Search(Strict):
     action: Literal["search"]
     query: str
+    translation: str | None = None
+    verify_item: bool = False
     filters: Filters = Field(default_factory=Filters)
     order_by: Literal["relevance", "uploaded_at_asc", "uploaded_at_desc"] = "relevance"
     open_first: bool = False

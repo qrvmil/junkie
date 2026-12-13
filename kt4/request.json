@@ -1,8 +1,7 @@
 {
-  "id": "dev-01",
-  "mode": "both",
-  "cap_usd": 3,
-  "dev_usd": 0.70,
-  "ablation_usd": 2.26,
+  "id": "dev-02",
+  "mode": "dev",
+  "cap_usd": 0.69,
+  "dev_usd": 0.65,
   "json_mode": false
 }

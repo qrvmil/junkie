@@ -220,7 +220,8 @@ class Observability(unittest.TestCase):
         write_json(self.root / "kt3/scenarios.json", {"scenarios": [scenario]})
         write_jsonl(self.root / "queries/ingestion.jsonl", [upload])
         write_json(folder / "run.json", {"variant": "Junkie", "prompts": [],
-                   "config": {"ingestion_timeout_s": 1, "filename_retry": True, "verify_choice": True}})
+                   "config": {"ingestion_timeout_s": 1, "filename_retry": True, "verify_choice": True,
+                              "search_version": 2}})
         with recording(self.path / "spans.jsonl"), run_scope("Junkie-01"):
             model = Model({"title": "fruit", "description": "food", "topic": "food", "tags": ["apple"]},
                           {"action": "search", "query": "apple"}, {"action": "get_document", "doc_id": "id1"})

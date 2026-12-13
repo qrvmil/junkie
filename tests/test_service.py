@@ -151,6 +151,46 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(output["reason"], "too_large")
         self.assertEqual(client.calls, [])
 
+    def test_translation_keeps_constraints_owner_and_unique_ids(self):
+        (self.root / "recipe.txt").write_text("Яблочный пирог с мёдом")
+        self.archive.ingest({"path": "recipe.txt"}, "u", "2026-10-24", doc_id="recipe")
+        model = FakeClient([{"action": "search", "query": "apple", "translation": "пирог apple private",
+                             "filters": {"format": "txt"}}])
+        result = self.query(Service(self.archive, "Junkie", model), "apple pie")
+        self.assertEqual(set(result["result_doc_ids"]), {"a", "recipe"})
+        self.assertEqual(len(result["result_doc_ids"]), 2)
+        self.assertEqual(len(result["trace"]["calls"]), 2)
+        for call in result["trace"]["calls"]:
+            self.assertEqual(call["arguments"]["filters"], {"format": "txt"})
+            self.assertNotIn("b", call["read_doc_ids"])
+
+    def test_filter_followup_keeps_url_source_without_searching_for_links(self):
+        model = FakeClient([{"action": "search", "query": "links", "translation": "ссылки",
+                             "filters": {"format": "txt"}}])
+        result = self.query(Service(self.archive, "Junkie", model), "only txt",
+                            context=[{"role": "user", "content": "my saved links"}])
+        self.assertEqual(result["action"], "no_result")
+        self.assertEqual(len(result["trace"]["calls"]), 1)
+        args = result["trace"]["calls"][0]["arguments"]
+        self.assertEqual(args["query"], "")
+        self.assertEqual(args["filters"], {"source_type": "url", "format": "txt"})
+
+    def test_incidental_match_is_checked_even_for_one_candidate(self):
+        model = FakeClient([{"action": "search", "query": "apple receipt", "verify_item": True},
+                            {"action": "no_result"}])
+        result = self.query(Service(self.archive, "Junkie", model), "my apple receipt")
+        self.assertEqual(result["action"], "no_result")
+        self.assertEqual(result["result_doc_ids"], [])
+        self.assertEqual([s["purpose"] for s in result["trace"]["model_steps"]], ["query", "choose"])
+        self.assertNotIn("cinnamon", model.messages[1][1]["content"])
+
+    def test_comparative_history_only_includes_owned_document_sizes(self):
+        model = FakeClient([{"action": "get_document", "doc_id": "a"}])
+        self.query(Service(self.archive, "Junkie", model), "the shorter one",
+                   context=[{"role": "assistant", "result_doc_ids": ["a", "b", "missing"]}])
+        turn = json.loads(model.messages[0][1]["content"])["context"][0]
+        self.assertEqual(turn["result_bytes"], {"a": self.archive.documents["a"]["text_bytes"]})
+
     def test_search_timeout_retries_in_worker(self):
         service = Service(self.archive, "B0", tool_timeout_s=.01)
         with patch.object(self.archive, "search", side_effect=lambda **kwargs: time.sleep(.05)):

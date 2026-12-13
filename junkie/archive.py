@@ -70,9 +70,12 @@ def _inside(value, bounds):
             and ("lt" not in bounds or value < bounds["lt"]))
 
 
-def _matches(record, filters):
+def _matches(record, filters, *, search_version=2):
     for field, wanted in filters.items():
         if field in {"format", "source_type", "doc_type"}:
+            # Slides can also be classified as a lecture by their contents.
+            if search_version >= 2 and field == "doc_type" and wanted == "presentation" and record["format"] == "pptx":
+                continue
             if record.get(field) != wanted:
                 return False
         elif field == "filename":
@@ -129,8 +132,9 @@ def _filename_candidates(query, candidates):
 
 
 class Archive:
-    def __init__(self, root):
+    def __init__(self, root, *, search_version=2):
         self.root = Path(root).resolve()
+        self.search_version = search_version
         self.documents = {}
         self._indexes = {}
         self.fact_repairs = []
@@ -142,7 +146,7 @@ class Archive:
         return len(docs), sum(r["text_bytes"] for r in docs)
 
     def clone(self):
-        result = Archive(self.root)
+        result = Archive(self.root, search_version=self.search_version)
         # Text is immutable; mutable per-document metadata must not cross sessions.
         result.documents = {key: {**value, "metadata": deepcopy(value.get("metadata", {})),
                                   "content_events": deepcopy(value.get("content_events", []))}
@@ -173,7 +177,7 @@ class Archive:
         if fmt not in SUPPORTED:
             raise ValueError("unsupported_format")
         text, digest = _text(path, source.get("sha256"), use_cache=use_cache)
-        metadata = metadata_from_text(text, path.name, record["uploaded_at"])
+        metadata = metadata_from_text(text, path.name, record["uploaded_at"], version=self.search_version)
         record.update(metadata)
         record.update(text=text, text_bytes=len(text.encode()), sha256=digest, searchable=True, metadata=metadata)
         record["terms"] = Counter(tokenize(path.name + " " + text))
@@ -189,7 +193,7 @@ class Archive:
             raise ToolError("unavailable")
         path = _source_path(self.root, record["path"])
         text, digest = _text(path, record["sha256"], use_cache=False)
-        events = metadata_from_text(text, path.name, record["uploaded_at"])["content_events"]
+        events = metadata_from_text(text, path.name, record["uploaded_at"], version=self.search_version)["content_events"]
         previous = record["content_events"]
         metadata = record["metadata"]
         if previous == events and metadata.get("content_events", events) == events:
@@ -263,7 +267,7 @@ class Archive:
         candidates = []
         for record in owned:
             self.last_read_doc_ids.append(record["doc_id"])
-            if _matches(record, filters):
+            if _matches(record, filters, search_version=self.search_version):
                 candidates.append(record)
         filtered = len(candidates)
         filename_candidates = (_filename_candidates(query, candidates)
@@ -364,9 +368,9 @@ class Archive:
                                         "source_openable": path.is_file(), "searchable": record["searchable"]}})
 
 
-def build_archive(root, documents, fixture=None):
+def build_archive(root, documents, fixture=None, *, search_version=2):
     started = time.perf_counter()
-    archive = Archive(root)
+    archive = Archive(root, search_version=search_version)
     sources = {doc["doc_id"]: {k: v for k, v in doc.items() if k in SOURCE_FIELDS} for doc in documents}
     if len(sources) != len(documents):
         raise ValueError("Duplicate document IDs")

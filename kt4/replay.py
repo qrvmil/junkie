@@ -10,7 +10,7 @@ from eval.kt3.common import read_jsonl
 from junkie.archive import build_archive, ToolError
 from junkie.openrouter import ModelError
 from junkie.run import ROOT, run_scenario, search_rows, ingestion_rows
-from junkie.service import Service, QUERY_PROMPT
+from junkie.service import Service, QUERY_PROMPT, CHOOSE_PROMPT
 from junkie.telemetry import encode, fingerprint
 from .dashboard import traces
 
@@ -69,10 +69,12 @@ def replay(path, trace_id, root=ROOT / "eval"):
     case = next(r for r in inputs if r["id"] == case_id)
     fixtures = json.loads((root / "fixtures/environment.json").read_text())["fixtures"]
     key = case.get("fixture_id", "base")
-    archive = build_archive(root, read_jsonl(root / "documents.jsonl"), fixtures[key])
+    archive = build_archive(root, read_jsonl(root / "documents.jsonl"), fixtures[key],
+                            search_version=config.get("search_version", 1))
     model = RecordedModel(expected)
+    prompts = {item["name"]: item["text"] for item in run["prompts"]}
     factory = partial(Service, filename_retry=config["filename_retry"], verify_choice=config["verify_choice"],
-                      query_prompt=next((x["text"] for x in run["prompts"] if x["name"] == "query"), QUERY_PROMPT))
+                      query_prompt=prompts.get("query", QUERY_PROMPT), choose_prompt=prompts.get("choose", CHOOSE_PROMPT))
     kwargs = dict(service_factory=factory, variant=run["variant"], client=model,
                   ingestion_timeout_s=config["ingestion_timeout_s"])
     if dataset == "scenarios":

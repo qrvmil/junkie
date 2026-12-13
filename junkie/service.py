@@ -14,6 +14,7 @@ from . import telemetry as ot
 
 from .archive import ToolError
 from .openrouter import ModelError
+from .retrieval import merge_rankings, normalize_search, translation_for
 from .rules import parse_query
 
 
@@ -50,8 +51,10 @@ def transient(error):
 
 class Service:
     def __init__(self, archive, variant, client=None, max_tool_calls=8, max_model_calls=4, fault=None,
-                 tool_timeout_s=10, ingestion_timeout_s=120, session=None, filename_retry=True, verify_choice=True, query_prompt=QUERY_PROMPT):
-        self.query_prompt = query_prompt
+                 tool_timeout_s=10, ingestion_timeout_s=120, session=None, filename_retry=True, verify_choice=True,
+                 query_prompt=QUERY_PROMPT, choose_prompt=CHOOSE_PROMPT):
+        self.query_prompt, self.choose_prompt = query_prompt, choose_prompt
+        self.search_version = archive.search_version
         self.session = session
         self.filename_retry, self.verify_choice = filename_retry, verify_choice
         if variant not in {"B0", "B1", "Junkie"}:
@@ -180,7 +183,7 @@ class Service:
                           {"read": len(call["read_doc_ids"]), "results": len(call.get("result_ids", [])),
                            "more": call.get("has_more"), "status": call["status"]})
 
-    def _plan(self, query, now, timezone, context):
+    def _plan(self, query, now, timezone, context, user_id):
         if self.variant != "Junkie":
             return {"action": "search", **parse_query(query, now, timezone)}, False
         selected = []
@@ -196,6 +199,12 @@ class Service:
             ids = turn.get("result_doc_ids")
             if isinstance(ids, list):
                 row["result_doc_ids"] = [d for d in ids[:5] if isinstance(d, str)]
+                if self.search_version >= 2 and turn["role"] == "assistant":
+                    sizes = {d: doc["text_bytes"] for d in row["result_doc_ids"]
+                             if (doc := self.archive.documents.get(d)) and doc["owner_id"] == user_id
+                             and doc["searchable"]}
+                    if sizes:
+                        row["result_bytes"] = sizes
             selected.append(row)
             remaining -= len(retained_content)
             if remaining <= 0:
@@ -210,6 +219,8 @@ class Service:
         truncated = truncated or len(query) > 8000
         value = self._model([{"role": "system", "content": self.query_prompt},
                              {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}], 900, "query")
+        if self.search_version >= 2 and value["action"] == "search":
+            normalize_search(value, payload["query"], selected)
         if value["action"] == "get_document":
             if not any(value["doc_id"] in turn.get("result_doc_ids", [])
                        for turn in selected if turn["role"] == "assistant"):
@@ -252,7 +263,7 @@ class Service:
         result = {"status": "ok", "action": "search", "result_doc_ids": [], "results": []}
         try:
             with ot.span("plan") as current:
-                plan, truncated = self._plan(query, now, timezone, context)
+                plan, truncated = self._plan(query, now, timezone, context, user_id)
                 ot.io(current, {"turns": len(context or []), "chars": len(query)},
                       {"action": plan["action"], "filters": sorted(plan.get("filters", {})),
                        "open_first": plan.get("open_first", False), "truncated": truncated})
@@ -279,13 +290,21 @@ class Service:
                             retry["query"] = '"' + filename + '"'
                             found = self._call("search_documents", retry, user_id, fuzzy_filename=True)
                             cards, has_more = found["results"], found["has_more"]
-                    if plan.get("open_first") and cards:
+                    alternate = translation_for(plan) if self.variant == "Junkie" and self.search_version >= 2 else None
+                    if alternate:
+                        translated = self._call("search_documents", dict(arguments, query=alternate), user_id)
+                        with ot.span("rank.merge") as rank:
+                            cards, has_more = merge_rankings(found, translated, arguments["limit"])
+                            ot.io(rank, {"primary": len(found["results"]), "translated": len(translated["results"])},
+                                  {"retained": len(cards), "more": has_more})
+                    verify_item = plan.get("verify_item", False) and self.verify_choice
+                    if (plan.get("open_first") or verify_item) and cards:
                         chosen_id = cards[0]["doc_id"]
-                        if self.variant == "Junkie" and self.verify_choice and len(cards) > 1:
+                        if self.variant == "Junkie" and self.verify_choice and (len(cards) > 1 or verify_item):
                             choices = [{"doc_id": c["doc_id"], "title": c["title"][:180],
                                         "filename": Path(self.archive.documents[c["doc_id"]]["path"]).name}
                                        for c in cards]
-                            decision = self._model([{"role":"system","content":CHOOSE_PROMPT},
+                            decision = self._model([{"role":"system","content":self.choose_prompt},
                                 {"role":"user","content":json.dumps({"query":query[:8000], "search_terms":arguments["query"],
                                  "candidates":choices}, ensure_ascii=False)}], 300, "choose")
                             if decision["action"] == "clarify":

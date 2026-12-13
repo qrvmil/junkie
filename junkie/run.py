@@ -189,7 +189,8 @@ def run_once(args, directory, repeat, client, *, archive_factory=None, service_f
     preparation = {"elapsed_ms": (time.perf_counter() - started) * 1000,
                    "fixtures": {id_: archive.preparation for id_, archive in archives.items()},
                    "llm_usage": {"complete": True, "calls": []}}
-    config = {"fixture_version": environment["id"], "cache": "fixture extraction cached within process; ingestion always reparsed",
+    config = {"fixture_version": environment["id"], "search_version": 2,
+              "cache": "fixture extraction cached within process; ingestion always reparsed",
               "budget_usd": args.budget_usd, "max_calls": args.max_calls,
               "ingestion_timeout_s": args.ingestion_timeout_s,
               "search_case_ids": [c["id"] for c in cases], "judge_model": args.model if args.judge else None,

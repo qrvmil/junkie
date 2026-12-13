@@ -1,0 +1,2354 @@
+{
+  "commit": "bb8edbe2ed91510a96595ca320b1c5c1dd4c0a22",
+  "workflow_run": 49114427032,
+  "artifact_sha256": "f1415752c4d476c242c84df4b223855ac1391e205ba50d3989bd4e971566395e",
+  "billing": {
+    "smoke": {
+      "calls": 3,
+      "total_usd": 0.0009418,
+      "by_purpose": {
+        "judge": {
+          "calls": 1,
+          "usd": 0.00025
+        },
+        "metadata": {
+          "calls": 1,
+          "usd": 0.0003036
+        },
+        "query": {
+          "calls": 1,
+          "usd": 0.0003882
+        }
+      }
+    },
+    "dev": {
+      "calls": 652,
+      "total_usd": 0.27870292,
+      "by_purpose": {
+        "choose": {
+          "calls": 14,
+          "usd": 0.0032541
+        },
+        "judge": {
+          "calls": 125,
+          "usd": 0.0434383
+        },
+        "metadata": {
+          "calls": 24,
+          "usd": 0.02284982
+        },
+        "query": {
+          "calls": 489,
+          "usd": 0.2091607
+        }
+      }
+    },
+    "ablation": {
+      "calls": 2194,
+      "total_usd": 0.8711142,
+      "by_purpose": {
+        "choose": {
+          "calls": 29,
+          "usd": 0.0066665
+        },
+        "judge": {
+          "calls": 197,
+          "usd": 0.0688988
+        },
+        "metadata": {
+          "calls": 12,
+          "usd": 0.0046996
+        },
+        "query": {
+          "calls": 1956,
+          "usd": 0.7908493
+        }
+      }
+    }
+  },
+  "series": {
+    "B0-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 70.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.603448275862069
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 57.06666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.49195402298850577
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 59.27974611536871,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.5110322940980061
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B0-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 70.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.603448275862069
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 57.06666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.49195402298850577
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 59.27974611536871,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.5110322940980061
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B0-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 70.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.603448275862069
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 57.06666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.49195402298850577
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 59.27974611536871,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.5110322940980061
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B1-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 82.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7068965517241379
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 74.83333333333333,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6451149425287356
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 72.1920268171231,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6223450587683025
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B1-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 82.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7068965517241379
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 74.83333333333333,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6451149425287356
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 72.1920268171231,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6223450587683025
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B1-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 82.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7068965517241379
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 74.83333333333333,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6451149425287356
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 72.1920268171231,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6223450587683025
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "Junkie-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 121.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8642857142857143
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 98.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8448275862068966
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 90.75,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7823275862068966
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 87.46945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7540470203477596
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 116.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 107.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 3.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        }
+      }
+    },
+    "Junkie-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 122.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8714285714285714
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 98.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8448275862068966
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 91.25,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7866379310344828
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 86.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7497366755201733
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.3333333333333333
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 112.0,
+        "eligible": 112,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 106.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 2.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 6.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        }
+      }
+    },
+    "Junkie-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 123.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8785714285714286
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.75
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 99.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.853448275862069
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 92.75,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7995689655172413
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 88.46945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.762667710002932
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 6.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 116.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 1.0
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 108.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 3.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 4.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        }
+      }
+    },
+    "p0-s0-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 113.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8071428571428572
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 93.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8017241379310345
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 86.75,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7478448275862069
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 81.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7066332272443113
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 112.0,
+        "eligible": 112,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p0-s0-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 111.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7928571428571428
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 89.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7672413793103449
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 83.25,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7176724137931034
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 78.46945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6764608134512078
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 110.0,
+        "eligible": 110,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p0-s0-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 113.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8071428571428572
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 92.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7931034482758621
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 84.5,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.728448275862069
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 80.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6980125375891388
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 112.0,
+        "eligible": 112,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p0-s1-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 120.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 99.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.853448275862069
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 92.2,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7948275862068965
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 87.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7583573651753458
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.3333333333333333
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 114.0,
+        "eligible": 114,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p0-s1-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 122.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8714285714285714
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 96.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8275862068965517
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 89.75,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7737068965517241
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 84.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7324952962098286
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 115.0,
+        "eligible": 115,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p0-s1-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 121.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8642857142857143
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.75
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 97.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8362068965517241
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 91.75,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.790948275862069
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 85.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7411159858650009
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.3333333333333333
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 6.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 115.0,
+        "eligible": 115,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p1-s0-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 115.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8214285714285714
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 92.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7931034482758621
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 85.25,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7349137931034483
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 80.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6980125375891388
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.16666666666666666
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 110.0,
+        "eligible": 110,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p1-s0-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 115.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8214285714285714
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 93.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8017241379310345
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 86.75,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7478448275862069
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 81.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7066332272443113
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.16666666666666666
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 114.0,
+        "eligible": 114,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p1-s0-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 114.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8142857142857143
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 92.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7931034482758621
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 85.25,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7349137931034483
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 80.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6980125375891388
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.16666666666666666
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 110.0,
+        "eligible": 110,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p1-s1-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 120.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 97.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8362068965517241
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 91.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7844827586206896
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 85.96945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7411159858650009
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 113.0,
+        "eligible": 113,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p1-s1-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 121.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8642857142857143
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 96.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8275862068965517
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 89.75,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7737068965517241
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 15.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 1.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 85.46945436034011,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7368056410374147
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.3333333333333333
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 110.0,
+        "eligible": 110,
+        "pending": 0,
+        "value": 1.0
+      }
+    },
+    "p1-s1-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 120.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.75
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 97.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8362068965517241
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 91.25,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7866379310344828
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 14.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.9333333333333333
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 86.84124923213498,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7486314588977154
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 6.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 113.0,
+        "eligible": 113,
+        "pending": 0,
+        "value": 1.0
+      }
+    }
+  }
+}

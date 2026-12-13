@@ -280,3 +280,35 @@ class Observability(unittest.TestCase):
         for key, value in [("ablation_usd", 2.27), ("cap_usd", 4), ("dev_usd", -1), ("mode", "full")]:
             with self.assertRaises(ValueError):
                 list(commands(dict(request, **{key: value})))
+
+    def test_langfuse_sdk_exports_sanitized_spans_with_pinned_version(self):
+        import os
+        from langfuse import Langfuse
+        from opentelemetry.sdk.trace.export import SpanExportResult
+        from junkie.service import QUERY_PROMPT
+        from junkie.telemetry import prompt
+        exported = []
+
+        def collect(spans):
+            exported.extend(spans)
+            return SpanExportResult.SUCCESS
+
+        with (patch.dict(os.environ, {"LANGFUSE_BASE_URL": "https://example.invalid",
+                                     "LANGFUSE_PUBLIC_KEY": "pk-lf-synthetic-only",
+                                     "LANGFUSE_SECRET_KEY": "sk-lf-synthetic-only",
+                                     "LANGFUSE_TRACING_ENABLED": "true"}),
+              patch("opentelemetry.exporter.otlp.proto.http.trace_exporter.OTLPSpanExporter.export",
+                    side_effect=collect),
+              patch.object(Langfuse, "get_prompt",
+                           return_value=SimpleNamespace(prompt=QUERY_PROMPT, version=7)) as fetch):
+            with recording(self.path / "spans.jsonl", langfuse=True, versions={"query": 7}):
+                self.assertEqual(prompt("query", QUERY_PROMPT), QUERY_PROMPT)
+                with self.assertRaises(ValueError):
+                    prompt("query", "different")
+                service = Service(self.archive, "Junkie", Model({"action": "search", "query": "apple"}))
+                result = service.query("PRIVATE_QUERY", self.user, self.now, "UTC")
+            fetch.assert_called_once_with("junkie-query", version=7)
+        generation = next(span for span in exported if span.name == "model.query")
+        self.assertEqual(generation.attributes["langfuse.observation.prompt.version"], 7)
+        self.assertEqual(f"{generation.context.trace_id:032x}", result["trace_id"])
+        self.assertNotIn("PRIVATE_", str([s.attributes for s in exported]))

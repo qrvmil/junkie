@@ -24,13 +24,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install uv==0.13.15 && uv sync --locked
-      - name: Inspect public provider metadata without credentials
-        run: |
-          uv run --frozen python - <<'PYTHON'
-          import httpx
-          for name in ("openai/gpt-6-luna", "google/gemini-3.5-flash-lite"):
-              r = httpx.get("https://openrouter.ai/api/v1/models/" + name + "/endpoints")
-              print(name, r.status_code)
-              for ep in r.json().get("data", {}).get("endpoints", []):
-                  print(ep["name"], ep.get("status"), ep["supported_parameters"], ep["pricing"])
-          PYTHON
+      - name: Run fixed dev comparison without judge
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: uv run --frozen python -m kt4.compare "$(cat kt4/compare-stage.txt)" runs/compare
+      - name: Save local replay bundles for the open dataset
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kt4-compare-${{ github.run_id }}
+          path: runs/compare/
+          retention-days: 7

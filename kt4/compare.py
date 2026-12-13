@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 
 from junkie.archive import build_archive
-from junkie.openrouter import DEFAULT_MODEL, OpenRouterClient
+from junkie.openrouter import DEFAULT_MODEL, ModelError, OpenRouterClient
 from junkie.run import SMOKE_IDS, run_once, write_json
 from junkie.telemetry import recording, run_scope
 from kt4.experiment import EVAL, verify_snapshot
@@ -18,12 +18,26 @@ ARMS = {"G0": (DEFAULT_MODEL, "minimal"), "G1": (DEFAULT_MODEL, "low"),
 PRICES = {DEFAULT_MODEL: (.30, 2.50), LUNA: (.10, .50)}
 LIMITS = {"query": 4096, "choose": 2048, "metadata": 4096}
 PILOT = (*SMOKE_IDS, "E114", "E119", "E122", "E124")
-CAPS = {"pilot": .15, "dev": 2.35}
+# Includes the full $0.15 allocation of the first pilot, even for requests without billing.
+CAPS = {"pilot": .15, "dev": 2.20}
 
 
 class ComparisonClient(OpenRouterClient):
+    @property
+    def temperature(self):
+        # No Luna route supports temperature under require_parameters.
+        return None if self.model == LUNA else 0
+
     def complete_json(self, messages, max_tokens, purpose):
-        return super().complete_json(messages, LIMITS[purpose], purpose)
+        if getattr(self._ledger, "fatal", None):
+            raise ModelError(self._ledger.fatal)
+        try:
+            return super().complete_json(messages, LIMITS[purpose], purpose)
+        except ModelError as error:
+            if error.code in {"http_400", "http_401", "http_402", "http_403", "http_404",
+                              "cost_budget_exhausted", "model_call_budget_exhausted"}:
+                self._ledger.fatal = error.code
+            raise
 
 
 def schedule(repeats):
@@ -58,9 +72,10 @@ def run(stage, output):
     repeats = 1 if pilot else 3
     cap = CAPS[stage]
     workers = 2 if pilot else 6
+    order = [(a, i) for a, i in schedule(repeats) if not pilot or a.startswith("L")]
     write_json(output / "protocol.json", dict(git=subprocess.check_output(
         ["git", "rev-parse", "HEAD"], text=True).strip(), stage=stage, split="dev", repeat=repeats,
-        arms=list(ARMS), configs=ARMS, limits=LIMITS, budget_usd=cap, workers=workers, order=list(schedule(repeats))))
+        arms=sorted({a for a, _ in order}), configs=ARMS, limits=LIMITS, budget_usd=cap, workers=workers, order=order))
     archives = {}
 
     def archive_factory(root, documents, fixture):
@@ -71,7 +86,7 @@ def run(stage, output):
 
     spent = 0.
     with recording(output / "spans.jsonl"):
-        for label, repeat in schedule(repeats):
+        for label, repeat in order:
             series = f"{label}-{repeat:02d}"
             model, effort = ARMS[label]
             args = argparse.Namespace(eval_root=EVAL, budget_usd=cap - spent, max_calls=350,
@@ -92,7 +107,8 @@ def run(stage, output):
                 write_json(output / (series + ".json"), dict(summary=summary, cumulative_usd=spent,
                                                              calls=client.calls))
                 print(series, summary, "reserved or spent", round(spent, 6), flush=True)
-            if not client.calls or summary["missing_cost"] or sum(summary["errors"].values()) == len(client.calls):
+            if (getattr(client, "fatal", None) or not client.calls or summary["missing_cost"] > 3
+                    or sum(summary["errors"].values()) == len(client.calls)):
                 raise RuntimeError("Missing provider billing or failed series, stopping")
             if spent >= cap:
                 raise RuntimeError("Comparison cap reached")

@@ -40,6 +40,8 @@ class ModelError(Exception):
 
 
 class OpenRouterClient:
+    temperature = 0
+
     def __init__(self, model, budget_usd, max_calls, api_key=None,
                  input_price=.30, output_price=2.50, timeout=60, *, structured=True):
         if (not isinstance(model, str) or not model.strip() or type(max_calls) is not int or max_calls < 1
@@ -110,13 +112,16 @@ class OpenRouterClient:
         try:
             pieces = []
             with self.sdk.chat.completions.create(
-                model=self.model, messages=messages, temperature=0, max_tokens=max_tokens,
+                model=self.model, messages=messages, max_tokens=max_tokens,
+                **({"temperature": self.temperature} if self.temperature is not None else {}),
                 response_format=fmt, stream=True, stream_options={"include_usage": True}, extra_body=extra
             ) as stream:
                 for chunk in stream:
                     if chunk.usage:
                         self._account(call, chunk.usage)
                     call.update(generation_id=chunk.id, actual_model=chunk.model)
+                    if getattr(chunk, "provider", None):
+                        call["provider"] = chunk.provider
                     if not chunk.choices:
                         continue
                     choice = chunk.choices[0]

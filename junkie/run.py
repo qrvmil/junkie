@@ -203,6 +203,8 @@ def run_once(args, directory, repeat, client, *, archive_factory=None, service_f
               "scenario_budgets": {s["id"]: s["max_steps"] for s in specs}}
     config.update(getattr(args, "experiment", {}))
     run = metadata(args.variant, args.model, config, repeat)
+    if args.variant == "Junkie":
+        run["temperature"] = getattr(client, "temperature", 0)
     if getattr(args, "query_prompt", None):
         for prompt in run["prompts"]:
             if prompt["name"] == "query":

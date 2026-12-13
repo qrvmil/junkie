@@ -65,11 +65,14 @@ def main():
     parser.add_argument("--workers", type=int, default=1, choices=range(1, 13))
     parser.add_argument("--max-calls", type=int, default=3000)
     parser.add_argument("--langfuse", action="store_true")
+    parser.add_argument("--hybrid", action="store_true", help="Add local E5 retrieval to Junkie only")
     parser.add_argument("--prompt-versions", type=Path, help="Pinned Langfuse versions (JSON)")
     parser.add_argument("--json-mode", action="store_true", help="For providers without strict JSON schema")
     args = parser.parse_args()
     if args.repeat < 2:
         parser.error("Use at least two repeats to measure variation")
+    if args.hybrid and (args.ablation or args.baselines):
+        parser.error("--hybrid is for the --dev and --full comparisons")
     if args.baselines and (args.langfuse or args.prompt_versions or args.budget_usd):
         parser.error("--baselines is offline and requires no budget or remote prompts")
     if not args.baselines and args.budget_usd <= 0:
@@ -103,6 +106,11 @@ def main():
                 "arms": list(variants), "versions": versions, "structured": structured,
                 "max_calls": args.max_calls, "budget_usd": args.budget_usd,
                 "lock_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest()}
+    encoder = None
+    if args.hybrid:
+        from junkie.embeddings import Embeddings, MODEL, REVISION
+        encoder = Embeddings()
+        protocol["hybrid"] = {"model": MODEL, "revision": REVISION}
     # The runner clones each fixture before use. Cache only the pristine snapshots.
     archives = {}
 
@@ -110,6 +118,8 @@ def main():
         identity = json.dumps([documents, fixture], sort_keys=True)
         if identity not in archives:
             archives[identity] = build_archive(root, documents, fixture)
+            if encoder:
+                encoder.warm(archives[identity])
         return archives[identity]
 
     args.heldout = verify_snapshot(EVAL, args.full)
@@ -127,7 +137,10 @@ def main():
                     args.variant, args.query_prompt, enhanced = variants[label]
                     args.experiment = {"reuse_fixture_indexes": True, "arm": label, "workers": args.workers, "filename_retry": enhanced, "verify_choice": enhanced,
                                        "structured": structured, "prompt_versions": versions}
-                    factory = partial(Service, filename_retry=enhanced, verify_choice=enhanced,
+                    hybrid = encoder if args.variant == "Junkie" else None
+                    if hybrid:
+                        args.experiment["hybrid"] = protocol["hybrid"]
+                    factory = partial(Service, filename_retry=enhanced, verify_choice=enhanced, embeddings=hybrid,
                                       query_prompt=args.query_prompt or QUERY_PROMPT)
                     series = f"{label}-{repeat:02d}"
                     with run_scope(series):

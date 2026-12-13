@@ -296,6 +296,36 @@ class Archive:
                 "after_filters": filtered, "matched": len(scored),
                 "has_more": len(scored) > limit, "read_doc_ids": list(self.last_read_doc_ids)}
 
+    def hybrid(self, encoder, query, user_id, filters, cards, more, limit=5):
+        """Fuse the final lexical list with the best passage of each eligible document."""
+        candidates = [doc for doc in self.documents.values()
+                      if doc["owner_id"] == user_id and doc["searchable"]
+                      and _matches(doc, filters, search_version=self.search_version)]
+        allowed = {doc["doc_id"] for doc in candidates}
+        dense = encoder.rank(query, candidates)
+        # A nearest neighbour exists even for an unrelated query. Discard weak matches.
+        dense = [(key, offset) for score, key, offset in dense if score >= .78 and key in allowed]
+        original = {card["doc_id"]: card for card in cards if card["doc_id"] in allowed}
+        offsets = dict(dense[:limit])
+        # Weighted reciprocal rank fusion. The lexical list wins ties.
+        scores = {key: 1.1 / (5 + rank) for rank, key in enumerate(original, 1)}
+        for rank, key in enumerate(offsets, 1):
+            scores[key] = scores.get(key, 0) + 1 / (5 + rank)
+        merged = sorted(scores, key=scores.get, reverse=True)[:limit]
+        result = []
+        for key in merged:
+            if key in original:
+                result.append(original[key])
+            else:
+                record = self.documents[key]
+                card = self._card(record)
+                start = offsets[key]
+                card["snippet"] = record["text"][start:start + 280].strip() or card["snippet"]
+                result.append(card)
+        return result, more or len(scores) > limit or len(dense) > limit, {
+            "candidates": len(candidates), "dense": list(offsets), "lexical": list(original), "merged": merged,
+        }
+
     def get_document(self, doc_id, user_id):
         self.last_read_doc_ids = []
         if not isinstance(doc_id, str) or not doc_id:

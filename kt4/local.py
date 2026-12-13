@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--store", type=Path, default=Path("runs/local"))
     parser.add_argument("--session", default="default")
     parser.add_argument("--model", help="Optional OpenRouter model. Default is local B1")
+    parser.add_argument("--hybrid", action="store_true", help="Add local E5 embeddings")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--add", help="File relative to archive root")
     action.add_argument("--query")
@@ -30,7 +31,12 @@ def main():
     try:
         archive = session.restore(args.root, user, replacing=args.add)
         client = OpenRouterClient(args.model, .10, 4) if args.model else None
-        service = Service(archive, "Junkie" if client else "B1", client, session=session)
+        encoder = None
+        if args.hybrid:
+            from junkie.embeddings import Embeddings
+            encoder = Embeddings(args.store / "vectors")
+            encoder.warm(archive, user)
+        service = Service(archive, "Junkie" if client else "B1", client, session=session, embeddings=encoder)
         now = datetime.now(ZoneInfo("Europe/Moscow")).isoformat()
         with recording(args.store / f"{uuid4().hex}.jsonl"):
             if args.add:

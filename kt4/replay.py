@@ -73,7 +73,14 @@ def replay(path, trace_id, root=ROOT / "eval"):
                             search_version=config.get("search_version", 1))
     model = RecordedModel(expected)
     prompts = {item["name"]: item["text"] for item in run["prompts"]}
-    factory = partial(Service, filename_retry=config["filename_retry"], verify_choice=config["verify_choice"],
+    encoder = None
+    if config.get("hybrid"):
+        from junkie.embeddings import Embeddings, MODEL, REVISION
+        if config["hybrid"] != {"model": MODEL, "revision": REVISION}:
+            raise ValueError("Embedding model changed")
+        encoder = Embeddings()
+        encoder.warm(archive, case["user_id"])
+    factory = partial(Service, embeddings=encoder, filename_retry=config["filename_retry"], verify_choice=config["verify_choice"],
                       query_prompt=prompts.get("query", QUERY_PROMPT), choose_prompt=prompts.get("choose", CHOOSE_PROMPT))
     kwargs = dict(service_factory=factory, variant=run["variant"], client=model,
                   ingestion_timeout_s=config["ingestion_timeout_s"])

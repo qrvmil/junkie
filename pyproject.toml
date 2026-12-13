@@ -14,6 +14,10 @@ dependencies = [
   "opentelemetry-sdk>=1.35,<2",
   "langfuse>=3.12,<4",
   "rich>=14,<16",
+  "onnxruntime>=1.20,<2",
+  "tokenizers>=0.21,<1",
+  "numpy>=1.26,<3",
+  "flask>=3.1,<4",
 ]
 
 [tool.uv]

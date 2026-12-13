@@ -52,7 +52,8 @@ def transient(error):
 class Service:
     def __init__(self, archive, variant, client=None, max_tool_calls=8, max_model_calls=4, fault=None,
                  tool_timeout_s=10, ingestion_timeout_s=120, session=None, filename_retry=True, verify_choice=True,
-                 query_prompt=QUERY_PROMPT, choose_prompt=CHOOSE_PROMPT):
+                 query_prompt=QUERY_PROMPT, choose_prompt=CHOOSE_PROMPT, embeddings=None):
+        self.embeddings = embeddings
         self.query_prompt, self.choose_prompt = query_prompt, choose_prompt
         self.search_version = archive.search_version
         self.session = session
@@ -300,6 +301,18 @@ class Service:
                             ot.io(rank, {"primary": len(found["results"]), "translated": len(translated["results"])},
                                   {"retained": len(cards), "more": has_more})
                     verify_item = plan.get("verify_item", False) and self.verify_choice
+                    if (self.embeddings is not None and self.variant != "B0" and arguments["query"].strip()
+                            and not arguments["filters"].get("filename") and arguments["order_by"] == "relevance"
+                            and not plan.get("open_first") and not verify_item):
+                        from .embeddings import MODEL, REVISION
+                        with ot.span("rank.hybrid", model=MODEL, revision=REVISION) as current:
+                            cards, has_more, ranking = bounded(
+                                self.tool_timeout_s, self.archive.hybrid, self.embeddings,
+                                query, user_id, arguments["filters"], cards, has_more)
+                            result["ranking"] = ranking
+                            ot.io(current, {"candidates": ranking["candidates"], "lexical": len(ranking["lexical"])},
+                                  {"dense": len(ranking["dense"]), "returned": len(cards),
+                                   "new": len(set(ranking["merged"]) - set(ranking["lexical"]))})
                     if (plan.get("open_first") or verify_item) and cards:
                         chosen_id = cards[0]["doc_id"]
                         if self.variant == "Junkie" and self.verify_choice and (len(cards) > 1 or verify_item):

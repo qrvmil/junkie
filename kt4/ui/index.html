@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>Junkie · Мой архив</title>
+  <link rel="icon" href="/ui/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui/style.css">
+  <script defer src="/ui/app.js"></script>
+</head>
+<body>
+  <div id="shade" hidden></div>
+  <aside id="sidebar">
+    <a class="brand" href="/"><img src="/ui/mark.svg" width="38" height="38" alt="">Junkie</a>
+    <nav aria-label="Библиотека">
+      <button data-section="all" class="selected"><i data-icon="archive"></i>Мой архив<span id="count"></span></button>
+      <button data-section="starred"><i data-icon="star"></i>Избранное<span id="starCount"></span></button>
+      <button data-section="recent"><i data-icon="history"></i>Недавние</button>
+    </nav>
+    <section class="topics"><h2>Темы</h2><nav id="topics" aria-label="Темы"></nav></section>
+    <footer>
+      <nav><button data-section="metrics"><i data-icon="chart"></i>Сравнение поиска</button></nav>
+      <div class="account"><div class="device"><i data-icon="laptop"></i></div><div><strong id="account">Личный архив</strong><small>На этом устройстве</small></div></div>
+    </footer>
+  </aside>
+  <main>
+    <header>
+      <button class="iconBtn mobile" id="hamburger" aria-label="Меню"><i data-icon="menu"></i></button>
+      <h1 id="pageTitle">Мой архив</h1>
+      <button id="add" class="primary"><i data-icon="plus"></i>Добавить<span class="wide"> файл</span></button>
+    </header>
+    <section id="library">
+      <div class="hero">
+        <div class="question">Что ищем?</div>
+        <form id="searchBox" role="search">
+          <i data-icon="search"></i>
+          <input id="query" aria-label="Поиск по архиву" maxlength="2000" autocomplete="off" placeholder="Название, тема или фраза">
+          <button type="button" class="iconBtn" id="clear" hidden aria-label="Очистить запрос"><i data-icon="x"></i></button>
+          <button class="go" type="submit" aria-label="Найти"><i data-icon="arrow"></i></button>
+        </form>
+        <div class="modes" role="group" aria-label="Способ поиска">
+          <button data-mode="bm25" aria-pressed="true"><i data-icon="type"></i>По словам</button>
+          <button data-mode="hybrid" aria-pressed="false"><i data-icon="spark"></i>Гибридный</button>
+          <button id="about" aria-label="Как работает поиск" title="Как работает поиск"><i data-icon="help"></i></button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="heading"><h2 id="listTitle">Все материалы</h2><span class="counter" id="total">…</span></div>
+        <div class="tools">
+          <label class="picker"><i data-icon="filter"></i><span id="formatLabel">Формат</span><i data-icon="down"></i><select id="format" aria-label="Формат"><option value="">Все форматы</option></select></label>
+          <label class="picker" id="sortControl"><i data-icon="sort"></i><span id="sortLabel">Сначала новые</span><i data-icon="down"></i><select id="sort" aria-label="Сортировка"><option value="date">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option><option value="size">По размеру</option></select></label>
+          <div class="views"><button data-view="list" aria-label="Список" aria-pressed="true"><i data-icon="list"></i></button><button data-view="grid" aria-label="Сетка" aria-pressed="false"><i data-icon="grid"></i></button></div>
+        </div>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="results"></div>
+      <button id="more" class="secondary" hidden>Показать ещё</button>
+    </section>
+    <section id="metrics" hidden></section>
+  </main>
+  <dialog id="modal"><button id="close" class="iconBtn" aria-label="Закрыть"><i data-icon="x"></i></button><div id="content"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <input id="files" type="file" accept=".txt,.md,.pdf,.docx,.pptx,.html,.tex" multiple hidden>
+</body>
+</html>

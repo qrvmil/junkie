@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 from eval.kt3.common import read_jsonl
 from junkie.archive import build_archive
-from junkie.openrouter import OpenRouterClient, local_key
+from junkie.openrouter import DEFAULT_MODEL, OpenRouterClient, local_key
 from junkie.run import ROOT, run_once, write_json
 from junkie.service import Service, QUERY_PROMPT, METADATA_PROMPT, CHOOSE_PROMPT
 from junkie.telemetry import prompt, recording, run_scope
@@ -60,7 +60,7 @@ def main():
     mode.add_argument("--ablation", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repeat", type=int, default=3)
-    parser.add_argument("--model", default="google/gemini-3.5-flash-lite")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--budget-usd", type=float, default=0)
     parser.add_argument("--workers", type=int, default=1, choices=range(1, 13))
     parser.add_argument("--max-calls", type=int, default=3000)

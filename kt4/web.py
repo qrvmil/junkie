@@ -1,10 +1,11 @@
-"""Loopback-only library. No OpenRouter key, remote assets or external document processing."""
+"""Loopback-only library with optional, server-side Junkie planning via OpenRouter."""
 import argparse
 from datetime import datetime
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import time
@@ -16,11 +17,21 @@ from flask import Flask, abort, jsonify, request, send_file
 from eval.kt3.common import read_jsonl
 from junkie.archive import MAX_BYTES, SUPPORTED, ToolError
 from junkie.memory import Session
+from junkie.openrouter import DEFAULT_MODEL, OpenRouterClient, local_key
 from junkie.run import ROOT
 from junkie.service import Service
 from junkie.telemetry import recording
 
 UI = Path(__file__).with_name("ui")
+MODEL_ERRORS = {
+    "http_401": "OpenRouter отклонил ключ. Проверьте его и перезапустите сервер.",
+    "http_402": "Недостаточно средств на счёте OpenRouter.",
+    "http_403": "OpenRouter запретил этот запрос. Проверьте доступ к модели.",
+    "http_429": "OpenRouter временно ограничил число запросов.",
+    "cost_budget_exhausted": "Достигнут лимит расходов сервера. Доступен локальный поиск.",
+    "model_call_budget_exhausted": "Достигнут лимит вызовов сервера. Доступен локальный поиск.",
+    "model_unavailable": "Не удалось связаться с OpenRouter. Проверьте соединение.",
+}
 
 
 def load_library(store, demo, owner):
@@ -46,7 +57,7 @@ def load_library(store, demo, owner):
     return archive
 
 
-def create_app(store, demo=False, encoder=None):
+def create_app(store, demo=False, encoder=None, client=None):
     store = Path(store).resolve()
     owner = "user_a" if demo else "local"
     archive = load_library(store, demo, owner)
@@ -58,6 +69,23 @@ def create_app(store, demo=False, encoder=None):
     db.close()
     app = Flask(__name__, static_folder=str(UI), static_url_path="/ui")
     app.config.update(MAX_CONTENT_LENGTH=MAX_BYTES + 65536, TRUSTED_HOSTS=["127.0.0.1", "localhost"])
+
+    def provider():
+        if client is None:
+            return None
+        return dict(model=client.model, budget=client.budget_usd,
+                    accounted=round(client.accounted_spend_usd, 8), calls=len(client.calls),
+                    max_calls=client.max_calls)
+
+    def failure(result):
+        code = result.get("error_code", "unknown")
+        message = MODEL_ERRORS.get(code, "Не удалось завершить запрос. Повторите попытку или выберите локальный режим.")
+        return jsonify(error=message, code=code, provider=provider()), 503
+
+    def service_for(view, mode):
+        if mode == "junkie":
+            return Service(view, "Junkie", client.for_request())
+        return Service(view, "B1", embeddings=encoder if mode == "hybrid" else None)
 
     @app.before_request
     def guard():
@@ -83,8 +111,12 @@ def create_app(store, demo=False, encoder=None):
         return doc
 
     def info(doc):
+        metadata = doc.get("metadata", {})
+        generated = metadata.get("generated_by") == "Junkie"
         return dict(id=doc["doc_id"], filename=Path(doc["path"]).name, format=doc["format"],
-                    topic=doc.get("topic", "Прочее"), tags=doc.get("tags", []), source=doc["source_type"],
+                    title=metadata.get("title") if generated else None,
+                    description=metadata.get("description") if generated else None,
+                    topic=metadata.get("topic", "Прочее"), tags=metadata.get("tags", []), source=doc["source_type"],
                     date=doc["uploaded_at"], size=(archive.root / doc["path"]).stat().st_size,
                     sample=demo and doc["doc_id"].startswith("doc_"))
 
@@ -104,7 +136,7 @@ def create_app(store, demo=False, encoder=None):
             if doc["owner_id"] == owner and doc["searchable"]:
                 fav, opened = flags.get(doc["doc_id"], (False, 0))
                 docs.append(dict(info(doc), favorite=fav, opened=opened))
-        return jsonify(documents=docs, hybrid=encoder is not None, demo=demo)
+        return jsonify(documents=docs, hybrid=encoder is not None, demo=demo, provider=provider())
 
     @app.post("/api/search")
     def search():
@@ -112,8 +144,10 @@ def create_app(store, demo=False, encoder=None):
         if not isinstance(data, dict):
             abort(400)
         query, mode, ids = data.get("query"), data.get("mode"), data.get("ids")
-        if not isinstance(query, str) or not query.strip() or len(query) > 2000 or mode not in ("bm25", "hybrid"):
+        if not isinstance(query, str) or not query.strip() or len(query) > 8000 or mode not in ("bm25", "hybrid", "junkie"):
             abort(400)
+        if mode == "junkie" and client is None:
+            return jsonify(error="Подключите OpenRouter на сервере и перезапустите приложение."), 409
         if mode == "hybrid" and encoder is None:
             return jsonify(error="Сначала установите локальную модель E5"), 409
         restricted = archive
@@ -124,15 +158,38 @@ def create_app(store, demo=False, encoder=None):
                 restricted = archive.clone()
                 restricted.documents = {key: lookup(key) for key in ids}
                 restricted._indexes.clear()
-        service = Service(restricted, "B1", embeddings=encoder if mode == "hybrid" else None)
+        service = service_for(restricted, mode)
         now = datetime.now(ZoneInfo("Europe/Moscow")).isoformat()
-        with recording(store / f"{uuid4().hex}.jsonl"):
-            result = service.query(query.strip(), owner, now, "Europe/Moscow")
+        conversation = None
+        session = None
+        if mode == "junkie":
+            conversation = data.get("conversation") or uuid4().hex
+            if not isinstance(conversation, str) or not re.fullmatch("[a-f0-9]{32}", conversation):
+                abort(400)
+            # A follow-up only sees prior turns for this owner, conversation and file selection.
+            scope = hashlib.sha256(json.dumps(sorted(restricted.documents)).encode()).hexdigest()
+            session = Session(db_path, f"web:{conversation}:{scope}")
+        try:
+            with recording(store / f"{uuid4().hex}.jsonl"):
+                result = service.query(query.strip(), owner, now, "Europe/Moscow",
+                                       context=session.history(owner) if session else None)
+            if session and result["status"] == "ok":
+                session.save(restricted, owner, query.strip(), result)
+        finally:
+            if session:
+                session.close()
         if result["status"] != "ok":
-            return jsonify(error="Поиск не завершился. Попробуйте ещё раз."), 503
+            return failure(result)
         lexical = result.get("ranking", {}).get("lexical", result["result_doc_ids"])
+        calls = result["trace"]["calls"]
+        opened = bool(calls and calls[-1]["name"] == "get_document" and calls[-1]["status"] == "ok")
+        usage = result["llm_usage"]["calls"]
+        cost = sum(c["cost_usd"] for c in usage) if all(c.get("cost_usd") is not None for c in usage) else None
         return jsonify(results=[dict(id=r["doc_id"], snippet=r["snippet"], semantic=r["doc_id"] not in lexical)
                                 for r in result["results"]],
+                       mode=mode, action=result["action"], response=result["response"], conversation=conversation,
+                       opened=result["result_doc_ids"][0] if opened and result["result_doc_ids"] else None,
+                       provider=provider() if mode == "junkie" else None, cost=cost,
                        more=result.get("has_more", False), dense="ranking" in result,
                        elapsed=round(result["elapsed_ms"], 1), trace=result["trace_id"])
 
@@ -173,6 +230,11 @@ def create_app(store, demo=False, encoder=None):
 
     @app.post("/api/upload")
     def upload():
+        mode = request.form.get("mode", "bm25")
+        if mode not in ("junkie", "bm25"):
+            abort(400)
+        if mode == "junkie" and client is None:
+            return jsonify(error="OpenRouter не подключён на сервере."), 409
         item = request.files.get("file")
         name = Path((item.filename if item else "") or "").name
         if (not name or len(name.encode()) > 240 or any(ord(char) < 32 for char in name)
@@ -192,10 +254,14 @@ def create_app(store, demo=False, encoder=None):
             now = datetime.now(ZoneInfo("Europe/Moscow")).isoformat()
             staging = archive.clone()
             with recording(store / f"{uuid4().hex}.jsonl"):
-                result = Service(staging, "B1").ingest({"path": str(path.relative_to(archive.root))}, owner, now)
-            if result.get("action") != "ingest" or result["status"] != "ok":
+                result = service_for(staging, mode).ingest({"path": str(path.relative_to(archive.root))}, owner, now)
+            if result["status"] != "ok":
+                return failure(result)
+            if result.get("action") != "ingest":
                 return jsonify(error="Не удалось извлечь текст. Проверьте формат и размер файла."), 422
             doc = staging.documents[result["document_id"]]
+            if mode == "junkie":
+                doc["metadata"]["generated_by"] = "Junkie"
             if encoder:
                 encoder.prepare(doc)
             session.save(staging, owner, None, result)
@@ -220,11 +286,16 @@ if __name__ == "__main__":
     parser.add_argument("--demo", action="store_true", help="Separate store seeded with public sample documents")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--bm25-only", action="store_true")
+    parser.add_argument("--offline", action="store_true", help="Disable OpenRouter even when a local key exists")
+    parser.add_argument("--budget-usd", type=float, default=.25, help="Shared OpenRouter limit per server process")
+    parser.add_argument("--max-calls", type=int, default=300)
     args = parser.parse_args()
     os.umask(0o077)
     encoder = None
     if not args.bm25_only:
         from junkie.embeddings import Embeddings
         encoder = Embeddings()
-    app = create_app(ROOT / "runs" / ("web-demo" if args.demo else "web"), args.demo, encoder)
+    key = "" if args.offline else local_key()
+    client = OpenRouterClient(DEFAULT_MODEL, args.budget_usd, args.max_calls, api_key=key) if key else None
+    app = create_app(ROOT / "runs" / ("web-demo" if args.demo else "web"), args.demo, encoder, client)
     app.run(host="127.0.0.1", port=args.port, threaded=False, use_reloader=False, debug=False)

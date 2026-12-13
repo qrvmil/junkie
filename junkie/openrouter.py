@@ -13,6 +13,8 @@ from openai import APIError, APIStatusError, OpenAI
 
 from .schemas import response_format
 
+DEFAULT_MODEL = "google/gemini-3.5-flash-lite"
+
 
 def local_key():
     key = os.getenv("OPENROUTER_API_KEY", "").strip()
@@ -46,7 +48,7 @@ class OpenRouterClient:
             raise ValueError("Model, positive budget/rates/timeout and max_calls are required")
         self.model = model
         self.reasoning_effort = "minimal" if model in {
-            "google/gemini-3.5-flash-lite", "google/gemini-3.5-flash-lite-20260721"} else None
+            DEFAULT_MODEL, "google/gemini-3.5-flash-lite-20260721"} else None
         self.budget_usd, self.max_calls = budget_usd, max_calls
         self.input_price, self.output_price = input_price, output_price
         self.timeout, self.structured = timeout, structured

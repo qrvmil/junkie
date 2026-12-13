@@ -35,16 +35,22 @@
         <div class="question">Что ищем?</div>
         <form id="searchBox" role="search">
           <i data-icon="search"></i>
-          <input id="query" aria-label="Поиск по архиву" maxlength="2000" autocomplete="off" placeholder="Название, тема или фраза">
+          <input id="query" aria-label="Поиск по архиву" maxlength="8000" autocomplete="off" placeholder="Название, тема или фраза">
           <button type="button" class="iconBtn" id="clear" hidden aria-label="Очистить запрос"><i data-icon="x"></i></button>
-          <button class="go" type="submit" aria-label="Найти"><i data-icon="arrow"></i></button>
+          <button id="submit" class="go" type="submit" aria-label="Найти"><i data-icon="arrow"></i></button>
         </form>
         <div class="modes" role="group" aria-label="Способ поиска">
-          <button data-mode="bm25" aria-pressed="true"><i data-icon="type"></i>По словам</button>
-          <button data-mode="hybrid" aria-pressed="false"><i data-icon="spark"></i>Гибридный</button>
+          <button data-mode="junkie" aria-pressed="false"><i data-icon="spark"></i>Junkie AI</button>
+          <button data-mode="bm25" aria-pressed="true">По словам</button>
+          <button data-mode="hybrid" aria-pressed="false">Гибридный</button>
           <button id="about" aria-label="Как работает поиск" title="Как работает поиск"><i data-icon="help"></i></button>
         </div>
+        <button id="provider" hidden></button>
       </div>
+      <section id="conversation" aria-label="Диалог с Junkie" hidden>
+        <div class="chatHead"><strong><i data-icon="spark"></i> Junkie AI</strong><button id="resetChat"><i data-icon="plus"></i>Новый диалог</button></div>
+        <div id="messages" aria-live="polite"></div>
+      </section>
       <div class="toolbar">
         <div class="heading"><h2 id="listTitle">Все материалы</h2><span class="counter" id="total">…</span></div>
         <div class="tools">

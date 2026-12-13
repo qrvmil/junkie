@@ -184,6 +184,21 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual([s["purpose"] for s in result["trace"]["model_steps"]], ["query", "choose"])
         self.assertNotIn("cinnamon", model.messages[1][1]["content"])
 
+    def test_calendar_filter_clears_only_inventory_words_and_uses_local_year(self):
+        bounds = {"gte": "2025-10-24", "lt": "2025-10-25"}
+        plan = {"action": "search", "query": "загрузила в октябре", "filters": {"uploaded_at": bounds}}
+        model = FakeClient([plan, dict(plan, query="груша"), plan])
+        service = Service(self.archive, "Junkie", model)
+        inventory = self.query(service, "что загрузила 24 октября")
+        self.assertEqual(inventory["result_doc_ids"], ["a"])
+        self.assertEqual(inventory["trace"]["calls"][0]["arguments"]["query"], "")
+        topic = self.query(service, "груша, загрузила 24 октября")
+        self.assertEqual(topic["action"], "no_result")
+        self.assertEqual(topic["trace"]["calls"][0]["arguments"]["query"], "груша")
+        explicit = self.query(service, "что загрузила 24 октября 2025")
+        self.assertEqual(explicit["action"], "no_result")
+        self.assertEqual(explicit["parsed_query"]["filters"]["uploaded_at"], bounds)
+
     def test_comparative_history_only_includes_owned_document_sizes(self):
         model = FakeClient([{"action": "get_document", "doc_id": "a"}])
         self.query(Service(self.archive, "Junkie", model), "the shorter one",

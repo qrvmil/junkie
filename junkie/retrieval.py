@@ -1,13 +1,35 @@
 """Plan normalization and multilingual retrieval for the model-assisted search."""
 import re
 
-from .rules import normalize, tokenize
+from .rules import normalize, parse_query, tokenize
 
 
 _LINK = re.compile(r"\b(?:ссылк\w*|urls?|links?)\b")
 _INVENTORY = re.compile(
     r"\b(?:ссылк\w*|urls?|links?|формат\w*|все|сохраненн\w*|только|файл\w*|документ\w*|из|в|на|"
     r"saved|only|all|files?|documents?|in|format|pdf|pptx|docx|html|txt|md|tex)\b")
+_UPLOAD = re.compile(r"\b(?:добав(?:и|л)\w*|загруз\w*|сохрани\w*|uploaded|added)\b")
+_CALENDAR = re.compile(
+    r"\b(?:что|когда|я|за|числа|года?|\d{1,4}|январ\w*|феврал\w*|март[ае]?|апрел\w*|ма[йяе]|"
+    r"июн[ьяе]|июл[ьяе]|август[ае]?|сентябр\w*|октябр\w*|ноябр\w*|декабр\w*)\b")
+
+
+def normalize_upload_date(plan, request, now, timezone):
+    """Keep an upload date out of the text query when the user asks for an inventory."""
+    filters = plan["filters"]
+    text = normalize(request)
+    if "uploaded_at" not in filters or filters.get("filename") or not _UPLOAD.search(text):
+        return
+    bounds = filters["uploaded_at"]
+    # Correct only an unqualified day/month with matching calendar days. Leave ranges,
+    # explicit years and relative dates to the planner.
+    if not re.search(r"\b(?:\d{4}|прошл\w*|предыдущ\w*|позапрошл\w*)\b", text):
+        parsed = parse_query(request, now, timezone)["filters"].get("uploaded_at")
+        if parsed and all(bounds.get(k, "")[4:] == v[4:] for k, v in parsed.items()):
+            filters["uploaded_at"] = parsed
+    remaining = _CALENDAR.sub(" ", _UPLOAD.sub(" ", _INVENTORY.sub(" ", text)))
+    if not tokenize(remaining) and _CALENDAR.search(text):
+        plan.update(query="", translation=None)
 
 
 def normalize_search(plan, request, context):

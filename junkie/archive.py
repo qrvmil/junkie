@@ -11,7 +11,7 @@ import time
 import unicodedata
 
 from eval.ingestion.source_text import units
-from .rules import metadata_from_text, tokenize
+from .rules import SEARCH_VERSION, metadata_from_text, tokenize
 
 SUPPORTED = {"txt", "md", "tex", "pdf", "docx", "pptx", "html"}
 MAX_BYTES = 25 * 1024 * 1024
@@ -70,7 +70,7 @@ def _inside(value, bounds):
             and ("lt" not in bounds or value < bounds["lt"]))
 
 
-def _matches(record, filters, *, search_version=2):
+def _matches(record, filters, *, search_version=SEARCH_VERSION):
     for field, wanted in filters.items():
         if field in {"format", "source_type", "doc_type"}:
             # Slides can also be classified as a lecture by their contents.
@@ -132,7 +132,7 @@ def _filename_candidates(query, candidates):
 
 
 class Archive:
-    def __init__(self, root, *, search_version=2):
+    def __init__(self, root, *, search_version=SEARCH_VERSION):
         self.root = Path(root).resolve()
         self.search_version = search_version
         self.documents = {}
@@ -368,7 +368,7 @@ class Archive:
                                         "source_openable": path.is_file(), "searchable": record["searchable"]}})
 
 
-def build_archive(root, documents, fixture=None, *, search_version=2):
+def build_archive(root, documents, fixture=None, *, search_version=SEARCH_VERSION):
     started = time.perf_counter()
     archive = Archive(root, search_version=search_version)
     sources = {doc["doc_id"]: {k: v for k, v in doc.items() if k in SOURCE_FIELDS} for doc in documents}

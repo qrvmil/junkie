@@ -63,6 +63,18 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(baseline["results"][0]["doc_id"], "long")
         self.assertEqual(bm25["results"][0]["doc_id"], "short")
 
+    def test_form_and_midterm_are_derived_from_content_and_replay_is_versioned(self):
+        rows = [self.source("form", "Заявление. Прошу выдать справку _____"),
+                self.source("paper", "Контрольная работа по физике 15 марта 2025"),
+                self.source("note", "Публичное заявление по итогам заседания.")]
+        archive = build_archive(self.root, rows)
+        forms = archive.search("", {"doc_type": "application_form"}, "relevance", 5, "a")
+        self.assertEqual([r["doc_id"] for r in forms["results"]], ["form"])
+        exam = {"doc_type": "midterm", "content_date": {"event": "exam_date", "gte": "2025-03-15"}}
+        self.assertEqual(archive.search("", exam, "relevance", 5, "a")["matched"], 1)
+        historical = build_archive(self.root, rows, search_version=1).clone()
+        self.assertEqual(historical.search("", exam, "relevance", 5, "a")["matched"], 0)
+
     def test_foreign_documents_never_ranked_or_read(self):
         own = self.source("own", "needle", path="a/apple.txt")
         foreign = self.source("foreign", "needle secret", owner="b", path="b/apple.txt")

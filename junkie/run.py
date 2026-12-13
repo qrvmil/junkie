@@ -17,6 +17,7 @@ from eval.kt3.ingestion import manual_review_template
 from eval.kt3.judge import build_tasks, judge_task, PROMPT_PATH
 from eval.kt3.telemetry import cost
 from .telemetry import case_scope
+from .rules import SEARCH_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE_IDS = ("E01", "E19", "E22", "E57", "E87", "E89", "E132", "E133")
@@ -189,7 +190,7 @@ def run_once(args, directory, repeat, client, *, archive_factory=None, service_f
     preparation = {"elapsed_ms": (time.perf_counter() - started) * 1000,
                    "fixtures": {id_: archive.preparation for id_, archive in archives.items()},
                    "llm_usage": {"complete": True, "calls": []}}
-    config = {"fixture_version": environment["id"], "search_version": 2,
+    config = {"fixture_version": environment["id"], "search_version": SEARCH_VERSION,
               "cache": "fixture extraction cached within process; ingestion always reparsed",
               "budget_usd": args.budget_usd, "max_calls": args.max_calls,
               "ingestion_timeout_s": args.ingestion_timeout_s,

@@ -14,7 +14,7 @@ from . import telemetry as ot
 
 from .archive import ToolError
 from .openrouter import ModelError
-from .retrieval import merge_rankings, normalize_search, translation_for
+from .retrieval import merge_rankings, normalize_search, normalize_upload_date, translation_for
 from .rules import parse_query
 
 
@@ -221,6 +221,8 @@ class Service:
                              {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}], 900, "query")
         if self.search_version >= 2 and value["action"] == "search":
             normalize_search(value, payload["query"], selected)
+            if self.search_version >= 3:
+                normalize_upload_date(value, payload["query"], now, timezone)
         if value["action"] == "get_document":
             if not any(value["doc_id"] in turn.get("result_doc_ids", [])
                        for turn in selected if turn["role"] == "assistant"):

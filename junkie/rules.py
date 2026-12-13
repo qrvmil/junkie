@@ -5,6 +5,7 @@ import re
 import unicodedata
 from zoneinfo import ZoneInfo
 
+SEARCH_VERSION = 3
 
 STOP = set("и в во на с со по из к ко а но или для от до не мне мой моя мои это тот та те все весь найти найди покажи где какой какая какие сохраненные сохранённые файл файлы документ документы пожалуйста the a an of in on for to and or my me find show saved file files document documents please".split())
 SUFFIXES = ("иями", "ами", "ого", "ему", "ому", "ими", "ыми", "иях", "ах", "ях", "ов", "ев", "ей", "ая", "яя", "ое", "ее", "ые", "ие", "ый", "ий", "ой", "ам", "ям", "ом", "ем", "а", "я", "ы", "и", "у", "ю", "е")
@@ -94,7 +95,7 @@ def _dates(text, default_year):
             yield found, match.span()
 
 
-def metadata_from_text(text, filename, uploaded_at, *, version=2):
+def metadata_from_text(text, filename, uploaded_at, *, version=SEARCH_VERSION):
     filename = Path(filename).name
     flat = " ".join(text.split())
     normalized = normalize(filename + " " + text)

@@ -282,6 +282,30 @@ class Observability(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(commands(dict(request, **{key: value})))
 
+    def test_action_target_needs_a_useful_clarification(self):
+        from kt4.targets import targets
+        folder = self.path / "Junkie-01"
+        folder.mkdir()
+        write_json(self.path / "protocol.json", {"arms": ["Junkie"], "repeat": 1, "split": "dev", "git": "test"})
+        cases = {}
+        for i in range(10):
+            cases[str(i)] = {
+                "dataset": "search",
+                "metrics": {"ActionAccuracy": {"value": int(i != 0)},
+                            "HitRate@5": {"status": "ok", "value": int(i != 1)}},
+                "checks": {"ClarificationUseful": {"status": "not_applicable", "value": None}},
+            }
+        cases["9"]["metrics"]["HitRate@5"] = {"status": "not_applicable", "value": None}
+        report = {"run": {"git_commit": "test"}, "cases": cases,
+                  "metrics": {"HitRate@5": {"eligible": 9}, "ActionAccuracy": {"eligible": 10}}}
+        for status, value, passed in [("pending", None, None), ("ok", 0, False), ("ok", 1, True)]:
+            cases["9"]["checks"]["ClarificationUseful"] = {"status": status, "value": value}
+            (folder / "report.json").write_text(json.dumps(report))
+            result = targets(self.path)["trials"]["Junkie-01"]
+            self.assertFalse(result["hit_target"])
+            self.assertEqual(result["correct_actions"], 9)
+            self.assertIs(result["action_target"], passed)
+
     def test_langfuse_sdk_exports_sanitized_spans_with_pinned_version(self):
         import os
         from langfuse import Langfuse

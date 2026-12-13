@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 
 from eval.kt3.common import read_jsonl, output_hash
 from eval.kt3.evaluate import evaluate, main
@@ -59,11 +59,14 @@ class EvaluateTests(unittest.TestCase):
                   "result_doc_ids": case["expected"]["relevant_doc_ids"][:5],
                   "response": "Есть ещё результаты. Уточните тему."}
         task = build_tasks([case], [output], self.docs, self.environment)[0]
-        fake = {"choices": [{"message": {"content": json.dumps({"checks": {
-            "mentions_more": {"passed": True, "reason": "Says more"},
-            "suggests_narrowing": {"passed": True, "reason": "Asks topic"}}})}}]}
-        with patch("eval.kt3.judge.request_judgment", return_value=fake):
-            judged = judge_task(task, PROMPT_PATH.read_text(), "unit-test", "unused")
+        client = Mock(model="unit-test", calls=[])
+        def judge(*args, **kwargs):
+            client.calls.append({"model": "unit-test"})
+            return {"checks": {
+                "mentions_more": {"passed": True, "reason": "Says more"},
+                "suggests_narrowing": {"passed": True, "reason": "Asks topic"}}}
+        client.complete_json.side_effect = judge
+        judged = judge_task(task, PROMPT_PATH.read_text(), client)
         ing_case = read_jsonl(ROOT / "queries/ingestion.jsonl")[0]
         gold = read_jsonl(ROOT / "ingestion/gold.jsonl")[0]
         ing_output = {"id": "I01", "status": "ok", "action": "ingest", "elapsed_ms": 100,

@@ -1,0 +1,20 @@
+[project]
+name = "junkie"
+version = "0.4.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pypdf==6.10.0",
+  "openai>=2,<3",
+  "httpx>=0.28,<1",
+  "pydantic>=2.11,<3",
+  "tenacity>=9,<10",
+  "rapidfuzz>=3.12,<4",
+  "bm25s>=0.2.9,<0.4",
+  "ir-measures>=0.4,<0.5",
+  "opentelemetry-sdk>=1.35,<2",
+  "langfuse>=3.12,<4",
+  "rich>=14,<16",
+]
+
+[tool.uv]
+package = false

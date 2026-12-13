@@ -3,6 +3,8 @@
 import argparse
 import json
 import math
+
+import ir_measures as ir
 from collections import Counter
 from pathlib import Path
 
@@ -43,7 +45,21 @@ def aggregate(values):
     return {"value": total / len(values) if values else None, "sum": total, "n": len(values)}
 
 
-def score(cases, predictions):
+MEASURES = {"HitRate@5": ir.Success @ K, "MRR@5": ir.RR @ K,
+            "Recall@5": ir.R @ K, "Precision@5": ir.P @ K}
+
+
+def ranking_metrics(top, relevant):
+    # A duplicate occupies its original rank but cannot score a second hit.
+    # Encode real IDs separately so placeholders can never match gold.
+    run = {("dup:" + str(i) if doc in top[:i] else "doc:" + doc): K - i
+           for i, doc in enumerate(top[:K])}
+    qrels = {"q": {"doc:" + doc: 1 for doc in relevant}}
+    values = ir.calc_aggregate(list(MEASURES.values()), qrels, {"q": run})
+    return {name: values[measure] for name, measure in MEASURES.items()}
+
+
+def score(cases, predictions, *, per_case=None):
     gold = index_rows(cases, "cases")
     predicted = index_rows(predictions, "predictions")
     if not gold:
@@ -79,13 +95,11 @@ def score(cases, predictions):
             continue
         metrics["FalseRefusalRate"].append(int(actual == "refuse"))
         top = results[:K] if actual == "search" else []
-        relevant = set(relevant)
-        hits = len(set(top) & relevant)
-        first_rank = next((rank for rank, doc in enumerate(top, 1) if doc in relevant), None)
-        metrics["HitRate@5"].append(int(hits > 0))
-        metrics["MRR@5"].append(1 / first_rank if first_rank else 0)
-        metrics["Recall@5"].append(hits / len(relevant))
-        metrics["Precision@5"].append(hits / K)
+        values = ranking_metrics(top, relevant)
+        if per_case is not None:
+            per_case[id_] = values
+        for name, value in values.items():
+            metrics[name].append(value)
     return {
         "schema_version": 1,
         "k": K,

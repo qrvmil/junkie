@@ -5,15 +5,14 @@ import json
 import math
 import os
 from pathlib import Path
-import urllib.error
-import urllib.request
+from junkie.openrouter import ModelError, OpenRouterClient
+from junkie.schemas import Judgment
 
 from eval.metrics.score import outcome
 from .common import index_rows, output_hash, read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPT_PATH = Path(__file__).with_name("prompts") / "messages.txt"
-API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
 def digest(value):
@@ -72,71 +71,34 @@ def build_tasks(cases, outputs, documents, environment):
 
 
 def validate_judgment(value, requested_checks):
-    if not isinstance(value, dict) or set(value) != {"checks"}:
-        raise ValueError("judge must return an object with only checks")
-    checks = value["checks"]
-    if not isinstance(checks, dict) or set(checks) != set(requested_checks):
+    checks = Judgment.model_validate(value).checks.model_dump(exclude_none=True)
+    if set(checks) != set(requested_checks):
         raise ValueError("judge checks differ from requested_checks")
-    for name, check in checks.items():
-        if (not isinstance(check, dict) or set(check) != {"passed", "reason"}
-                or type(check["passed"]) is not bool
-                or not isinstance(check["reason"], str) or not check["reason"].strip()):
-            raise ValueError(f"invalid judge check {name}")
     return checks
 
 
-def usage_from_response(response):
-    raw = response.get("usage")
-    raw = raw if isinstance(raw, dict) else {}
-    usage = {}
-    for source, target in (("prompt_tokens", "input_tokens"), ("completion_tokens", "output_tokens")):
-        value = raw.get(source)
-        usage[target] = value if type(value) is int and value >= 0 else None
-    cost = raw.get("cost")
-    usage["cost_usd"] = (cost if type(cost) in (int, float) and math.isfinite(cost) and cost >= 0 else None)
-    return usage
-
-
-def request_judgment(task, prompt, model, api_key, timeout, max_output_tokens):
-    body = {
-        "model": model, "temperature": 0, "max_tokens": max_output_tokens,
-        "response_format": {"type": "json_object"},
-        "messages": [{"role": "system", "content": prompt},
-                     {"role": "user", "content": json.dumps(task["judge_input"], ensure_ascii=False)}],
-    }
-    request = urllib.request.Request(
-        API_URL, data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.load(response)
-
-
-def judge_task(task, prompt, model, api_key, timeout=60, max_output_tokens=1200):
+def judge_task(task, prompt, client, max_output_tokens=1200):
     record = {key: value for key, value in task.items() if key != "judge_input"}
-    record.update({"model": model, "temperature": 0, "max_output_tokens": max_output_tokens,
-                   "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
-                   "status": "error", "usage": {"input_tokens": None, "output_tokens": None, "cost_usd": None}})
+    record.update(model=client.model, temperature=0, max_output_tokens=max_output_tokens,
+                  prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(), status="error")
+    before = len(client.calls)
     try:
-        response = request_judgment(task, prompt, model, api_key, timeout, max_output_tokens)
-        if not isinstance(response, dict):
-            raise ValueError("API response must be an object")
-        record["usage"] = usage_from_response(response)
-        record["actual_model"] = response.get("model")
-        record["generation_id"] = response.get("id")
-        content = response["choices"][0]["message"]["content"]
-        if not isinstance(content, str):
-            raise ValueError("judge content must be a string")
-        record["raw_judgment"] = content
-        record["checks"] = validate_judgment(json.loads(content), task["judge_input"]["requested_checks"])
+        value = client.complete_json([
+            {"role": "system", "content": prompt},
+            {"role": "user", "content": json.dumps(task["judge_input"], ensure_ascii=False)}],
+            max_tokens=max_output_tokens, purpose="judge")
+        record["raw_judgment"] = json.dumps(value, ensure_ascii=False)
+        record["checks"] = validate_judgment(value, task["judge_input"]["requested_checks"])
         record["status"] = "ok"
-    except urllib.error.HTTPError as exc:
-        record["error"] = f"HTTP {exc.code}"
-    except (urllib.error.URLError, TimeoutError, OSError):
-        record["error"] = "judge request failed"
-    except (ValueError, KeyError, IndexError, TypeError) as exc:
-        record["error"] = f"invalid judge response ({type(exc).__name__})"
+    except ModelError as exc:
+        record.update(error_type="ModelError", error_code=exc.code)
+    except ValueError:
+        record.update(error_type="invalid_judgment")
+    call = client.calls[-1] if len(client.calls) > before else None
+    record["usage"] = {key: call.get(key) if call else 0
+                       for key in ("input_tokens", "output_tokens", "cost_usd")}
+    record["generation_id"] = call.get("generation_id") if call else None
+    record["actual_model"] = (call or {}).get("actual_model") or client.model
     return record
 
 
@@ -165,6 +127,7 @@ def main():
         api_key = os.environ.get("OPENROUTER_API_KEY", "")
         if not args.prepare_only and tasks and not api_key:
             raise ValueError("OPENROUTER_API_KEY is required")
+        client = None if args.prepare_only else OpenRouterClient(args.model, 1, max(len(tasks), 1), api_key, timeout=args.timeout)
         errors = 0
         # Exclusive creation prevents accidentally replacing an earlier evaluation.
         with args.output.open("x", encoding="utf-8") as stream:
@@ -174,7 +137,7 @@ def main():
                                   max_output_tokens=args.max_output_tokens,
                                   prompt_sha256=hashlib.sha256(prompt.encode("utf-8")).hexdigest())
                 else:
-                    record = judge_task(task, prompt, args.model, api_key, args.timeout, args.max_output_tokens)
+                    record = judge_task(task, prompt, client, args.max_output_tokens)
                     errors += record["status"] == "error"
                 stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
                 stream.flush()

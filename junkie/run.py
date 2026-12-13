@@ -1,5 +1,7 @@
 """Один запуск B0, B1 или Junkie на открытом наборе КТ3."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 import copy
 import hashlib
 import json
@@ -12,8 +14,9 @@ from datetime import datetime, timezone
 from eval.kt3.common import read_jsonl
 from eval.kt3.evaluate import evaluate
 from eval.kt3.ingestion import manual_review_template
-from eval.kt3.judge import build_tasks, validate_judgment, PROMPT_PATH
+from eval.kt3.judge import build_tasks, judge_task, PROMPT_PATH
 from eval.kt3.telemetry import cost
+from .telemetry import case_scope
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE_IDS = ("E01", "E19", "E22", "E57", "E87", "E89", "E132", "E133")
@@ -51,11 +54,12 @@ def select_cases(cases, limit=None, case_ids=None):
     return list(cases)
 
 
-def safe_call(call, *, id_, client=None):
+def safe_call(call, *, id_, client=None, dataset="scenarios"):
     started = time.perf_counter()
     first_call = len(client.calls) if client else 0
     try:
-        row = call()
+        with case_scope(id_, dataset):
+            row = call()
         if not isinstance(row, dict):
             raise ValueError("Service returned a non-object")
         row = copy.deepcopy(row)
@@ -70,7 +74,18 @@ def safe_call(call, *, id_, client=None):
     return row
 
 
-def search_rows(cases, archives, service_factory, variant, client, clean=False, *, ingestion_timeout_s):
+def search_rows(cases, archives, service_factory, variant, client, clean=False, *, ingestion_timeout_s, workers=1):
+    if workers > 1:
+        def execute(case):
+            isolated = client.for_request() if client else None
+            return next(search_rows([case], archives, service_factory, variant, isolated, clean,
+                                    ingestion_timeout_s=ingestion_timeout_s))
+        selected = [c for c in cases if not clean or c.get("variant_type") == "typo"]
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            jobs = [pool.submit(copy_context().run, execute, case) for case in selected]
+            for job in jobs:
+                yield job.result()
+        return
     for case in cases:
         if clean and case.get("variant_type") != "typo":
             continue
@@ -80,7 +95,7 @@ def search_rows(cases, archives, service_factory, variant, client, clean=False, 
         # No case ID, expected labels or expected tool calls enter Service.
         yield safe_call(lambda: service.query(query=query, user_id=case["user_id"], now=case["now"],
                          timezone=case["timezone"], context=copy.deepcopy(case.get("context", []))),
-                        id_=case["id"], client=client)
+                        id_=case["id"], client=client, dataset="clean" if clean else "search")
 
 
 def ingestion_rows(cases, archives, service_factory, variant, client, *, ingestion_timeout_s):
@@ -88,7 +103,7 @@ def ingestion_rows(cases, archives, service_factory, variant, client, *, ingesti
         service = service_factory(archives[case.get("fixture_id", "base")].clone(), variant, client=client,
                                   ingestion_timeout_s=ingestion_timeout_s)
         yield safe_call(lambda: service.ingest(input=copy.deepcopy(case["input"]), user_id=case["user_id"],
-                                               now=case["now"]), id_=case["id"], client=client)
+                                               now=case["now"]), id_=case["id"], client=client, dataset="ingestion")
 
 
 def run_scenario(spec, archive, service_factory, variant, client, *, ingestion_timeout_s):
@@ -131,37 +146,14 @@ def run_scenario(spec, archive, service_factory, variant, client, *, ingestion_t
 
 
 def judge_rows(cases, outputs, documents, environment, client):
-    from .openrouter import ModelError
     prompt = PROMPT_PATH.read_text(encoding="utf-8")
-    prompt_hash = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     for task in build_tasks(cases, outputs, documents, environment):
-        first_call = len(client.calls)
-        row = {key: value for key, value in task.items() if key != "judge_input"}
-        row.update(status="error", model=client.model, temperature=0, max_output_tokens=1200,
-                   prompt_sha256=prompt_hash)
-        try:
-            judgment = client.complete_json([
-                {"role": "system", "content": prompt},
-                {"role": "user", "content": json.dumps(task["judge_input"], ensure_ascii=False)}],
-                max_tokens=1200, purpose="judge")
-            row["raw_judgment"] = json.dumps(judgment, ensure_ascii=False)
-            row["checks"] = validate_judgment(judgment, task["judge_input"]["requested_checks"])
-            row["status"] = "ok"
-        except ModelError as exc:
-            row.update(error_type="ModelError", error_code=exc.code)
-        except Exception as exc:
-            row["error_type"] = type(exc).__name__
-        calls = client.calls[first_call:]
-        row["usage"] = {key: calls[-1].get(key) if calls else 0
-                        for key in ("input_tokens", "output_tokens", "cost_usd")}
-        row["generation_id"] = calls[-1].get("generation_id") if calls else None
-        row["actual_model"] = (calls[-1].get("actual_model") or calls[-1].get("model")) if calls else client.model
-        yield row
+        yield judge_task(task, prompt, client)
 
 
 def metadata(variant, model, config, repeat):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip())
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True).strip())
     prompts = []
     if variant == "Junkie":
         for path in sorted((ROOT / "junkie/prompts").glob("*.txt")):
@@ -186,6 +178,7 @@ def run_once(args, directory, repeat, client, *, archive_factory=None, service_f
     documents = read_jsonl(documents_path)
     environment = json.loads(environment_path.read_text(encoding="utf-8"))
     cases = select_cases(read_jsonl(root / "queries/dev.jsonl"), args.limit, args.case_ids)
+    cases.extend(getattr(args, "heldout", []))
     ingestion_cases = [] if args.skip_ingestion else read_jsonl(root / "queries/ingestion.jsonl")
     ingestion_gold = [] if args.skip_ingestion else read_jsonl(root / "ingestion/gold.jsonl")
     specs_path = root / "kt3/scenarios.json"
@@ -206,15 +199,21 @@ def run_once(args, directory, repeat, client, *, archive_factory=None, service_f
               "api_timeout_s": getattr(client, "timeout", None),
               "reasoning_effort": getattr(client, "reasoning_effort", None),
               "scenario_budgets": {s["id"]: s["max_steps"] for s in specs}}
+    config.update(getattr(args, "experiment", {}))
     run = metadata(args.variant, args.model, config, repeat)
+    if getattr(args, "query_prompt", None):
+        for prompt in run["prompts"]:
+            if prompt["name"] == "query":
+                prompt["text"] = args.query_prompt
     write_json(directory / "run.json", run)
     write_json(directory / "preparation.json", preparation)
     write_jsonl(directory / "cases.jsonl", cases)
+    workers = getattr(args, "workers", 1)
     write_jsonl(directory / "search.jsonl", search_rows(cases, archives, service_factory, args.variant, client,
-                 ingestion_timeout_s=args.ingestion_timeout_s))
+                 ingestion_timeout_s=args.ingestion_timeout_s, workers=workers))
     predictions = read_jsonl(directory / "search.jsonl")
     write_jsonl(directory / "clean.jsonl", search_rows(cases, archives, service_factory, args.variant, client, clean=True,
-                 ingestion_timeout_s=args.ingestion_timeout_s))
+                 ingestion_timeout_s=args.ingestion_timeout_s, workers=workers))
     clean = read_jsonl(directory / "clean.jsonl")
     write_jsonl(directory / "ingestion.jsonl", ingestion_rows(ingestion_cases, archives, service_factory, args.variant, client,
                  ingestion_timeout_s=args.ingestion_timeout_s))

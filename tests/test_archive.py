@@ -12,7 +12,7 @@ class ArchiveTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
-        self.root = Path(self.directory.name)
+        self.root = Path(self.directory.name).resolve()
 
     def source(self, id_, text, owner="a", path=None, **extra):
         path = path or id_ + ".txt"

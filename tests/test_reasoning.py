@@ -81,3 +81,22 @@ class RoutingTests(unittest.TestCase):
         self.assertNotIn("temperature", body)
         self.assertEqual(body["extra_body"]["reasoning"], {"effort": "none"})
         self.assertEqual(body["max_tokens"], 4096)
+
+
+class InferenceTests(unittest.TestCase):
+    def test_pairs_stay_grouped_and_have_equal_case_weights(self):
+        from kt4.comparison_report import paired
+        cases = [{"id": k, "group_id": g} for k, g in zip("abc", "xxy")]
+        result = paired(cases, {"a": 1, "b": -1, "c": 1})
+        self.assertAlmostEqual(result["delta"], 1/3)
+        self.assertEqual(result["ci95"], [0, 1])
+        self.assertEqual(result["regressed"], ["b"])
+
+    def test_strict_action_pending_is_not_a_pass(self):
+        from kt4.comparison_report import scores
+        row = dict(metrics={"HitRate@5": {"value": None}, "ActionAccuracy": {"value": 1}},
+                   checks={"ClarificationUseful": {"status": "pending", "value": None}})
+        with self.assertRaises(ValueError):
+            scores(row)
+        row["checks"]["ClarificationUseful"].update(status="ok", value=0)
+        self.assertEqual(scores(row), {"action": 0, "hit": None})

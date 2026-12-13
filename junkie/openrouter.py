@@ -134,13 +134,16 @@ class OpenRouterClient:
             if call["finish_reason"] != "stop":
                 call["error_code"] = "incomplete_generation"
                 raise ModelError(call["error_code"])
+            call["response_issue"] = "json"
             value = json.loads("".join(pieces))
+            call["response_issue"] = "shape"
             if self.structured and purpose in {"query", "choose"}:
                 value = value["decision"]
             if not isinstance(value, dict):
                 raise ValueError("JSON object required")
             if self.structured and purpose == "judge" and isinstance(value.get("checks"), dict):
                 value["checks"] = {k: v for k, v in value["checks"].items() if v is not None}
+            del call["response_issue"]
             call["status"] = "ok"
             return value
         except APIStatusError as exc:

@@ -5,6 +5,7 @@ import re
 import unicodedata
 from zoneinfo import ZoneInfo
 
+SEARCH_VERSION = 3
 
 STOP = set("и в во на с со по из к ко а но или для от до не мне мой моя мои это тот та те все весь найти найди покажи где какой какая какие сохраненные сохранённые файл файлы документ документы пожалуйста the a an of in on for to and or my me find show saved file files document documents please".split())
 SUFFIXES = ("иями", "ами", "ого", "ему", "ому", "ими", "ыми", "иях", "ах", "ях", "ов", "ев", "ей", "ая", "яя", "ое", "ее", "ые", "ие", "ый", "ий", "ой", "ам", "ям", "ом", "ем", "а", "я", "ы", "и", "у", "ю", "е")
@@ -64,8 +65,12 @@ def tokenize(text):
     return result
 
 
-def _doc_type(text):
+def _doc_type(text, version):
     text = normalize(text)
+    if version >= 2 and re.search(r"\b(?:заявлени[ея]|application form)\b", text) and re.search(r"_{3,}|\bпрошу\b", text):
+        return "application_form"
+    if version >= 2 and re.search(r"\b(?:контрольная работа|midterm)\b", text):
+        return "midterm"
     for kind, words in TYPE_WORDS.items():
         if any(re.search(r"(?<!\w)" + re.escape(word), text) for word in words):
             return kind
@@ -90,7 +95,7 @@ def _dates(text, default_year):
             yield found, match.span()
 
 
-def metadata_from_text(text, filename, uploaded_at):
+def metadata_from_text(text, filename, uploaded_at, *, version=SEARCH_VERSION):
     filename = Path(filename).name
     flat = " ".join(text.split())
     normalized = normalize(filename + " " + text)
@@ -102,7 +107,7 @@ def metadata_from_text(text, filename, uploaded_at):
     tags = [name for name in sorted(tag_scores, key=lambda name: (-tag_scores[name], name)) if tag_scores[name]][:7]
     result = {"title": filename, "topic": topic, "description": flat[:350],
               "tags": tags, "uploaded_at": uploaded_at, "content_events": []}
-    kind = _doc_type(filename + " " + text[:1000])
+    kind = _doc_type(filename + " " + text[:1000], version)
     if kind:
         result["doc_type"] = kind
     # Event dates require an explicit year in source; upload year is not evidence.
@@ -112,8 +117,11 @@ def metadata_from_text(text, filename, uploaded_at):
         if found.year == 1:
             continue
         around = normalize(source[max(0, start - 100):end + 100])
+        is_exam = "экзамен" in around or "exam" in around
+        if version >= 2:
+            is_exam = is_exam or "контрольная работа" in around or "midterm" in around
         event_kind = ("seminar_date" if "семинар" in around or "seminar" in around else
-                      "exam_date" if "экзамен" in around or "exam" in around else "document_date")
+                      "exam_date" if is_exam else "document_date")
         event = (event_kind, found.isoformat())
         if event not in seen:
             result["content_events"].append({"kind": event_kind, "date": found.isoformat()})

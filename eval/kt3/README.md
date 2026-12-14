@@ -7,7 +7,7 @@
 
 ## Запуск
 
-Python 3.10+, без дополнительных пакетов. Команды из корня репозитория.
+Python 3.12 с зависимостями из uv.lock. Выполните `uv sync --frozen` и `source .venv/bin/activate` в корне проекта.
 
 ```bash
 python -m unittest discover -s eval/kt3/tests

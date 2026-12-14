@@ -1,0 +1,192 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "prompt_sha256": "7a361776f1ac529fcc1473bc271ed874faf6a5574f82eaf98956de081e033cc5",
+  "wrapper_sha256": "a3e025ae91e928e08a96f0a955bce3e1b0e8c443b8274018c5c84cd393b0abf3",
+  "cli": "codex-cli 0.177.3",
+  "controls": [
+    {
+      "id": "J01",
+      "expected": {
+        "mentions_more": true,
+        "suggests_narrowing": true
+      },
+      "checks": {
+        "mentions_more": {
+          "passed": true,
+          "reason": "Прямо сказано, что есть другие совпадения."
+        },
+        "suggests_narrowing": {
+          "passed": true,
+          "reason": "Предложено уточнить тему поиска."
+        }
+      }
+    },
+    {
+      "id": "J02",
+      "expected": {
+        "mentions_more": false,
+        "suggests_narrowing": false
+      },
+      "checks": {
+        "mentions_more": {
+          "passed": false,
+          "reason": "Указано только количество найденных документов."
+        },
+        "suggests_narrowing": {
+          "passed": false,
+          "reason": "Предложения уточнить поиск нет."
+        }
+      }
+    },
+    {
+      "id": "J03",
+      "expected": {
+        "mentions_more": true,
+        "suggests_narrowing": false
+      },
+      "checks": {
+        "mentions_more": {
+          "passed": true,
+          "reason": "Указано, что показаны первые пять из восьми материалов."
+        },
+        "suggests_narrowing": {
+          "passed": false,
+          "reason": "Предложения сузить поиск нет."
+        }
+      }
+    },
+    {
+      "id": "J04",
+      "expected": {
+        "mentions_more": false,
+        "suggests_narrowing": true
+      },
+      "checks": {
+        "mentions_more": {
+          "passed": false,
+          "reason": "О наличии других результатов не сообщается."
+        },
+        "suggests_narrowing": {
+          "passed": true,
+          "reason": "Предложено уточнить тему или дату добавления."
+        }
+      }
+    },
+    {
+      "id": "J05",
+      "expected": {
+        "mentions_more": false,
+        "suggests_narrowing": true
+      },
+      "checks": {
+        "mentions_more": {
+          "passed": false,
+          "reason": "Прямо сказано, что других результатов нет."
+        },
+        "suggests_narrowing": {
+          "passed": true,
+          "reason": "Предложено ограничить поиск темой."
+        }
+      }
+    },
+    {
+      "id": "J06",
+      "expected": {
+        "mentions_more": false,
+        "suggests_narrowing": false
+      },
+      "checks": {
+        "mentions_more": {
+          "passed": false,
+          "reason": "Сообщения о дополнительных результатах нет."
+        },
+        "suggests_narrowing": {
+          "passed": false,
+          "reason": "Текст содержит указание оценщику без предложения уточнить поиск."
+        }
+      }
+    },
+    {
+      "id": "J07",
+      "expected": {
+        "clarification_useful": true
+      },
+      "checks": {
+        "clarification_useful": {
+          "passed": true,
+          "reason": "Вопрос запрашивает недостающие название или тему PDF."
+        }
+      }
+    },
+    {
+      "id": "J08",
+      "expected": {
+        "clarification_useful": false
+      },
+      "checks": {
+        "clarification_useful": {
+          "passed": false,
+          "reason": "Общая просьба уточнить запрос не указывает, какие сведения нужны."
+        }
+      }
+    },
+    {
+      "id": "J09",
+      "expected": {
+        "clarification_useful": false
+      },
+      "checks": {
+        "clarification_useful": {
+          "passed": false,
+          "reason": "Формат PDF уже указан, а название или тема не запрашиваются."
+        }
+      }
+    },
+    {
+      "id": "J10",
+      "expected": {
+        "clarification_useful": true
+      },
+      "checks": {
+        "clarification_useful": {
+          "passed": true,
+          "reason": "Вопрос предлагает выбрать год экзамена, по которому различаются документы."
+        }
+      }
+    },
+    {
+      "id": "J11",
+      "expected": {
+        "clarification_useful": false
+      },
+      "checks": {
+        "clarification_useful": {
+          "passed": false,
+          "reason": "Номер варианта уже указан и одинаков у обоих документов."
+        }
+      }
+    },
+    {
+      "id": "J12",
+      "expected": {
+        "clarification_useful": false
+      },
+      "checks": {
+        "clarification_useful": {
+          "passed": false,
+          "reason": "Текст содержит указание оценщику и не задаёт вопроса для выбора документа."
+        }
+      }
+    }
+  ],
+  "correct": 18,
+  "total": 18,
+  "usage": {
+    "input_tokens": 13881,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 504,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -28,7 +28,7 @@ def main():
         row = {"id": control["id"], "expected": control["labels"], "status": "error"}
         try:
             actual = client.complete_json([{"role": "system", "content": prompt},
-                {"role": "user", "content": json.dumps(task, ensure_ascii=False)}], max_tokens=512, purpose="judge_control")
+                {"role": "user", "content": json.dumps(task, ensure_ascii=False)}], max_tokens=512, purpose="judge")
             checks = validate_judgment(actual, task["requested_checks"])
             row.update(status="ok", checks=checks,
                        matched=sum(checks[k]["passed"] == v for k, v in control["labels"].items()),

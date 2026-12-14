@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка метаданных · Junkie</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/ui/style.css">
+  <script defer src="/ui/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/mark.svg" width="32" height="32" alt="">Junkie</div>
+  <span class="pagetitle">Разметка</span>
+  <div class="progress"><span id="count"></span><progress id="done" aria-label="Общий прогресс"></progress></div>
+  <button id="author" title="Изменить имя проверяющего">Указать имя</button>
+  <button id="export" hidden>Скачать ZIP</button>
+</header>
+<div id="notice" role="alert" hidden></div>
+<main hidden id="workspace">
+  <aside>
+    <div class="file">
+      <label id="docLabel" for="doc"></label>
+      <div class="line"><select id="doc" aria-label="Документ"></select><a id="download" download title="Скачать оригинал" aria-label="Скачать оригинал">↓</a></div>
+    </div>
+    <div class="switch"><button id="quotes">Фрагменты</button><button id="text">Весь текст</button></div>
+    <div id="fragments" class="scroll"></div>
+    <div id="reader" hidden><input id="search" type="search" placeholder="Поиск по тексту" aria-label="Поиск по тексту"><div id="units" class="scroll"></div></div>
+  </aside>
+  <section>
+    <nav id="tabs" aria-label="Поля документа"></nav>
+    <div class="intro">
+      <h1 id="question"></h1>
+      <div id="rule"></div>
+      <p id="hint"></p>
+    </div>
+    <div id="list" class="scroll"></div>
+    <footer><span id="status" role="status"></span><button id="next" class="primary"></button></footer>
+  </section>
+</main>
+<dialog id="nameDialog">
+  <h2>Как тебя подписать?</h2>
+  <p>Имя нужно один раз. Оно сохранится вместе с твоими оценками на этом компьютере.</p>
+  <form method="dialog" id="nameForm">
+    <input id="name" placeholder="Имя или ник" aria-label="Имя или ник" maxlength="96" required autofocus autocomplete="name">
+    <div class="line"><button type="button" id="cancel">Отмена</button><button class="primary" id="confirm">Продолжить</button></div>
+  </form>
+</dialog>
+</body></html>

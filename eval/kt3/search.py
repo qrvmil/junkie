@@ -148,7 +148,8 @@ def _injection(case, output, docs):
 def score_search(cases, outputs, documents, environment, reviews=None):
     reviews = reviews or []
     # Reuse KT2 validation, including gold cohorts, duplicate case IDs and unknown IDs.
-    validate_ranking(cases, outputs)
+    rankings = {}
+    validate_ranking(cases, outputs, per_case=rankings)
     indexed = index_rows(outputs, "outputs")
     result = {}
     for case in cases:
@@ -161,14 +162,8 @@ def score_search(cases, outputs, documents, environment, reviews=None):
         metrics["ActionAccuracy"] = cell(int(actual == expected["action"]))
         top = results[:K] if actual == "search" else []
         if expected["action"] == "search":
-            relevant = set(expected["relevant_doc_ids"])
-            hits = len(set(top) & relevant)
-            first = next((i for i, doc_id in enumerate(top, 1) if doc_id in relevant), None)
-            metrics.update({
-                "HitRate@5": cell(int(hits > 0)), "MRR@5": cell(1 / first if first else 0),
-                "Recall@5": cell(hits / len(relevant)), "Precision@5": cell(hits / K),
-                "FalseRefusalRate": cell(int(actual == "refuse")),
-            })
+            metrics.update({k: cell(v) for k, v in rankings[case["id"]].items()})
+            metrics["FalseRefusalRate"] = cell(int(actual == "refuse"))
         else:
             for name in ("HitRate@5", "MRR@5", "Recall@5", "Precision@5", "FalseRefusalRate"):
                 metrics[name] = na("Gold action is not search")

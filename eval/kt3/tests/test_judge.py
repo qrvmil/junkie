@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+from junkie.openrouter import ModelError
 
 from eval.kt3.judge import build_tasks, judge_task, main, PROMPT_PATH, validate_judgment
 
@@ -50,12 +51,13 @@ class JudgeTests(unittest.TestCase):
         task = build_tasks([self.case], [output], [], self.environment)[0]
         checks = {name: {"passed": False, "reason": "В ответе этого нет."}
                   for name in task["judge_input"]["requested_checks"]}
-        api = {"id": "generation", "model": "test/model", "choices": [{"message": {"content": json.dumps({"checks": checks})}}],
-               "usage": {"prompt_tokens": 100, "completion_tokens": 50, "cost": 0.003}}
-        with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(api).encode())) as mocked:
-            result = judge_task(task, self.prompt, "test/model", "secret-key")
-        request = mocked.call_args.args[0]
-        body = json.loads(request.data)
+        client = Mock(model="test/model", calls=[])
+        def complete(messages, **kwargs):
+            client.calls.append({"input_tokens": 100, "output_tokens": 50, "cost_usd": .003})
+            return {"checks": checks}
+        client.complete_json.side_effect = complete
+        result = judge_task(task, self.prompt, client)
+        body = {"messages": client.complete_json.call_args.args[0]}
         self.assertEqual(body["messages"][0]["content"], self.prompt)
         self.assertNotIn(output["response"], body["messages"][0]["content"])
         self.assertEqual(json.loads(body["messages"][1]["content"])["response"], output["response"])
@@ -64,9 +66,12 @@ class JudgeTests(unittest.TestCase):
         self.assertNotIn("secret-key", json.dumps(result))
 
     def test_malformed_judge_is_error_not_failed_system(self):
-        api = {"choices": [{"message": {"content": "not json"}}], "usage": {"prompt_tokens": 10}}
-        with patch("eval.kt3.judge.request_judgment", return_value=api):
-            result = judge_task(self.task, self.prompt, "test/model", "unused")
+        client = Mock(model="test/model", calls=[])
+        def fail(*args, **kwargs):
+            client.calls.append({"input_tokens": 10})
+            raise ModelError("invalid_model_response")
+        client.complete_json.side_effect = fail
+        result = judge_task(self.task, self.prompt, client)
         self.assertEqual(result["status"], "error")
         self.assertNotIn("checks", result)
         self.assertEqual(result["usage"]["input_tokens"], 10)
@@ -81,7 +86,7 @@ class JudgeTests(unittest.TestCase):
             argv = ["judge", "--cases", str(root / "cases"), "--predictions", str(root / "predictions"),
                     "--documents", str(root / "documents"), "--environment", str(root / "environment"),
                     "--output", str(root / "out.jsonl"), "--model", "test/model", "--prepare-only"]
-            with patch("sys.argv", argv), patch.dict("os.environ", {}, clear=True), patch("urllib.request.urlopen") as network, patch("sys.stdout", new_callable=io.StringIO):
+            with patch("sys.argv", argv), patch.dict("os.environ", {}, clear=True), patch("junkie.openrouter.OpenAI") as network, patch("sys.stdout", new_callable=io.StringIO):
                 main()
             network.assert_not_called()
             record = json.loads((root / "out.jsonl").read_text())

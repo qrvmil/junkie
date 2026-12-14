@@ -1,5 +1,7 @@
 # Поисковые метрики
 
+В КТ4 расчёт использует `ir_measures` из `uv.lock`. Активируйте окружение после `uv sync --frozen`.
+
 В `dev.jsonl`: 116 `search`, 6 `clarify`, 9 `no_result`, 9 `refuse`.
 
 | Метрика | Балл кейса | Подвыборка |

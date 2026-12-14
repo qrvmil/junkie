@@ -3,14 +3,15 @@ from collections import Counter
 from copy import deepcopy
 from datetime import date, datetime
 import hashlib
-import math
+import bm25s
+from rapidfuzz.distance import OSA
 from pathlib import Path
 import re
 import time
 import unicodedata
 
 from eval.ingestion.source_text import units
-from .rules import metadata_from_text, tokenize
+from .rules import SEARCH_VERSION, metadata_from_text, tokenize
 
 SUPPORTED = {"txt", "md", "tex", "pdf", "docx", "pptx", "html"}
 MAX_BYTES = 25 * 1024 * 1024
@@ -69,9 +70,12 @@ def _inside(value, bounds):
             and ("lt" not in bounds or value < bounds["lt"]))
 
 
-def _matches(record, filters):
+def _matches(record, filters, *, search_version=SEARCH_VERSION):
     for field, wanted in filters.items():
         if field in {"format", "source_type", "doc_type"}:
+            # Slides can also be classified as a lecture by their contents.
+            if search_version >= 2 and field == "doc_type" and wanted == "presentation" and record["format"] == "pptx":
+                continue
             if record.get(field) != wanted:
                 return False
         elif field == "filename":
@@ -94,26 +98,6 @@ def _filename_key(value):
     return unicodedata.normalize("NFKC", re.sub(r"^\d{3}_", "", value)).casefold().replace("ё", "е")
 
 
-def _edit_distance(left, right, maximum=2):
-    """Bounded edit distance; an adjacent transposition counts as one typo."""
-    if abs(len(left) - len(right)) > maximum:
-        return maximum + 1
-    previous = list(range(len(right) + 1))
-    before_previous = None
-    for i, char in enumerate(left, 1):
-        current = [i] + [maximum + 1] * len(right)
-        for j in range(max(1, i - maximum), min(len(right), i + maximum) + 1):
-            current[j] = min(previous[j] + 1, current[j - 1] + 1,
-                             previous[j - 1] + (char != right[j - 1]))
-            if (before_previous is not None and j > 1
-                    and char == right[j - 2] and left[i - 2] == right[j - 1]):
-                current[j] = min(current[j], before_previous[j - 2] + 1)
-        if min(current) > maximum:
-            return maximum + 1
-        before_previous, previous = previous, current
-    return previous[-1]
-
-
 def _filename_candidates(query, candidates):
     """None means no filename intent; [] means an unsafe/absent filename match."""
     names = {_filename_key(match.group("quoted") or match.group("plain"))
@@ -132,7 +116,7 @@ def _filename_candidates(query, candidates):
         candidate_path = Path(name)
         if len(name) > 128 or candidate_path.suffix != wanted_path.suffix:
             continue
-        distance = _edit_distance(wanted_path.stem, candidate_path.stem)
+        distance = OSA.distance(wanted_path.stem, candidate_path.stem, score_cutoff=2)
         similarity = 1 - distance / max(len(wanted_path.stem), len(candidate_path.stem), 1)
         if distance > 2 or similarity < .8:
             continue
@@ -148,19 +132,26 @@ def _filename_candidates(query, candidates):
 
 
 class Archive:
-    def __init__(self, root):
+    def __init__(self, root, *, search_version=SEARCH_VERSION):
         self.root = Path(root).resolve()
+        self.search_version = search_version
         self.documents = {}
+        self._indexes = {}
         self.fact_repairs = []
         self.last_read_doc_ids = []
         self.preparation = {"errors": [], "elapsed_ms": 0, "documents": 0, "searchable": 0}
 
+    def size(self, owner):
+        docs = [r for r in self.documents.values() if r["owner_id"] == owner and r["searchable"]]
+        return len(docs), sum(r["text_bytes"] for r in docs)
+
     def clone(self):
-        result = Archive(self.root)
+        result = Archive(self.root, search_version=self.search_version)
         # Text is immutable; mutable per-document metadata must not cross sessions.
         result.documents = {key: {**value, "metadata": deepcopy(value.get("metadata", {})),
                                   "content_events": deepcopy(value.get("content_events", []))}
                             for key, value in self.documents.items()}
+        result._indexes = self._indexes.copy()
         result.fact_repairs = deepcopy(self.fact_repairs)
         result.preparation = deepcopy(self.preparation)
         return result
@@ -168,6 +159,7 @@ class Archive:
     def without(self, doc_id):
         result = self.clone()
         result.documents.pop(doc_id, None)
+        result._indexes.clear()
         return result
 
     def _add(self, source, use_cache=True):
@@ -180,13 +172,14 @@ class Archive:
         record = {**source, "format": fmt, "text": "", "searchable": False,
                   "source_type": source.get("source_type", "file"),
                   "uploaded_at": _day(source["uploaded_at"])}
+        self._indexes.clear()
         self.documents[doc_id] = record
         if fmt not in SUPPORTED:
             raise ValueError("unsupported_format")
         text, digest = _text(path, source.get("sha256"), use_cache=use_cache)
-        metadata = metadata_from_text(text, path.name, record["uploaded_at"])
+        metadata = metadata_from_text(text, path.name, record["uploaded_at"], version=self.search_version)
         record.update(metadata)
-        record.update(text=text, sha256=digest, searchable=True, metadata=metadata)
+        record.update(text=text, text_bytes=len(text.encode()), sha256=digest, searchable=True, metadata=metadata)
         record["terms"] = Counter(tokenize(path.name + " " + text))
         record["length"] = sum(record["terms"].values())
         return record
@@ -200,7 +193,7 @@ class Archive:
             raise ToolError("unavailable")
         path = _source_path(self.root, record["path"])
         text, digest = _text(path, record["sha256"], use_cache=False)
-        events = metadata_from_text(text, path.name, record["uploaded_at"])["content_events"]
+        events = metadata_from_text(text, path.name, record["uploaded_at"], version=self.search_version)["content_events"]
         previous = record["content_events"]
         metadata = record["metadata"]
         if previous == events and metadata.get("content_events", events) == events:
@@ -224,6 +217,20 @@ class Archive:
                 "title": record.get("metadata", {}).get("title") or Path(record["path"]).name,
                 "snippet": text[start:start + 280], "source": "saved://" + record["doc_id"],
                 "uploaded_at": record["uploaded_at"]}
+
+    def _index(self, user_id, owned):
+        # The corpus and therefore IDF are owner-scoped. Clones reuse immutable indexes.
+        key = tuple((doc["doc_id"], doc["sha256"], doc["path"]) for doc in owned)
+        cached = self._indexes.get(user_id)
+        if not cached or cached[0] != key:
+            index = bm25s.BM25(method="lucene", k1=1.2, b=.75, dtype="float64")
+            index.index([list(doc["terms"].elements()) for doc in owned], show_progress=False)
+            self._indexes[user_id] = key, index
+        return self._indexes[user_id][1]
+
+    def warm_indexes(self):
+        for owner in {r["owner_id"] for r in self.documents.values() if r["searchable"]}:
+            self._index(owner, [r for r in self.documents.values() if r["owner_id"] == owner and r["searchable"]])
 
     def search(self, query, filters, order_by, limit, user_id, ranking="bm25", fuzzy_filename=False):
         self.last_read_doc_ids = []
@@ -260,15 +267,18 @@ class Archive:
         candidates = []
         for record in owned:
             self.last_read_doc_ids.append(record["doc_id"])
-            if _matches(record, filters):
+            if _matches(record, filters, search_version=self.search_version):
                 candidates.append(record)
+        filtered = len(candidates)
         filename_candidates = (_filename_candidates(query, candidates)
                                if fuzzy_filename and "filename" not in filters else None)
         if filename_candidates is not None:
             candidates = filename_candidates
         query_terms = set(tokenize(query))
-        avgdl = sum(record["length"] for record in owned) / len(owned) if owned else 1
-        frequencies = {term: sum(term in record["terms"] for record in owned) for term in query_terms}
+        scores = {}
+        if owned and query_terms and ranking == "bm25" and filename_candidates is None:
+            weights = self._index(user_id, owned).get_scores(sorted(query_terms))
+            scores = {doc["doc_id"]: weight for doc, weight in zip(owned, weights, strict=True)}
         scored = []
         for record in candidates:
             if filename_candidates is not None or not query_terms:
@@ -276,19 +286,45 @@ class Archive:
             elif ranking == "overlap":
                 score = sum(record["terms"][term] for term in query_terms)
             else:
-                score = 0.0
-                for term in query_terms:
-                    frequency = record["terms"][term]
-                    if frequency:
-                        idf = math.log(1 + (len(owned) - frequencies[term] + .5) / (frequencies[term] + .5))
-                        score += idf * frequency * 2.2 / (frequency + 1.2 * (.25 + .75 * record["length"] / (avgdl or 1)))
+                score = scores[record["doc_id"]]
             if score > 0:
                 scored.append((score, record))
         scored.sort(key=lambda item: (-item[0], item[1]["doc_id"]))
         if order_by != "relevance":
             scored.sort(key=lambda item: item[1]["uploaded_at"], reverse=order_by.endswith("desc"))
         return {"results": [self._card(record, query) for _, record in scored[:limit]],
+                "after_filters": filtered, "matched": len(scored),
                 "has_more": len(scored) > limit, "read_doc_ids": list(self.last_read_doc_ids)}
+
+    def hybrid(self, encoder, query, user_id, filters, cards, more, limit=5):
+        """Fuse the final lexical list with the best passage of each eligible document."""
+        candidates = [doc for doc in self.documents.values()
+                      if doc["owner_id"] == user_id and doc["searchable"]
+                      and _matches(doc, filters, search_version=self.search_version)]
+        allowed = {doc["doc_id"] for doc in candidates}
+        dense = encoder.rank(query, candidates)
+        # A nearest neighbour exists even for an unrelated query. Discard weak matches.
+        dense = [(key, offset) for score, key, offset in dense if score >= .78 and key in allowed]
+        original = {card["doc_id"]: card for card in cards if card["doc_id"] in allowed}
+        offsets = dict(dense[:limit])
+        # Weighted reciprocal rank fusion. The lexical list wins ties.
+        scores = {key: 1.1 / (5 + rank) for rank, key in enumerate(original, 1)}
+        for rank, key in enumerate(offsets, 1):
+            scores[key] = scores.get(key, 0) + 1 / (5 + rank)
+        merged = sorted(scores, key=scores.get, reverse=True)[:limit]
+        result = []
+        for key in merged:
+            if key in original:
+                result.append(original[key])
+            else:
+                record = self.documents[key]
+                card = self._card(record)
+                start = offsets[key]
+                card["snippet"] = record["text"][start:start + 280].strip() or card["snippet"]
+                result.append(card)
+        return result, more or len(scores) > limit or len(dense) > limit, {
+            "candidates": len(candidates), "dense": list(offsets), "lexical": list(original), "merged": merged,
+        }
 
     def get_document(self, doc_id, user_id):
         self.last_read_doc_ids = []
@@ -337,16 +373,23 @@ class Archive:
             return reject("unsupported_format")
         if path.suffix.casefold().lstrip(".") not in SUPPORTED:
             return reject("unsupported_format")
+        new_id = None
+        previous = None
         try:
             if path.stat().st_size > MAX_BYTES:
                 return reject("too_large")
-            new_id = doc_id or "new_" + hashlib.sha256((user_id + "\0" + str(path)).encode()).hexdigest()[:16]
+            new_id = doc_id or "new_" + hashlib.sha256((user_id + "\0" + str(path.relative_to(self.root))).encode()).hexdigest()[:16]
             if new_id in self.documents and self.documents[new_id]["owner_id"] != user_id:
                 return reject("not_found_or_forbidden")
+            previous = self.documents.get(new_id)
             record = self._add({"doc_id": new_id, "path": str(path.relative_to(self.root)), "owner_id": user_id,
                                 "uploaded_at": _day(now), "source_type": input.get("source_type", "file")},
                                use_cache=False)
         except Exception:
+            if previous is not None:
+                self.documents[new_id] = previous
+            elif new_id is not None:
+                self.documents.pop(new_id, None)
             # Parser exceptions are controlled; their text may contain source data.
             return reject("corrupted")
         return finish({"status": "ok", "action": "ingest", "document_id": new_id,
@@ -355,9 +398,9 @@ class Archive:
                                         "source_openable": path.is_file(), "searchable": record["searchable"]}})
 
 
-def build_archive(root, documents, fixture=None):
+def build_archive(root, documents, fixture=None, *, search_version=SEARCH_VERSION):
     started = time.perf_counter()
-    archive = Archive(root)
+    archive = Archive(root, search_version=search_version)
     sources = {doc["doc_id"]: {k: v for k, v in doc.items() if k in SOURCE_FIELDS} for doc in documents}
     if len(sources) != len(documents):
         raise ValueError("Duplicate document IDs")
@@ -375,6 +418,7 @@ def build_archive(root, documents, fixture=None):
             archive._add(source)
         except Exception as exc:
             archive.preparation["errors"].append({"doc_id": source["doc_id"], "error": type(exc).__name__})
+    archive.warm_indexes()
     archive.preparation.update(elapsed_ms=(time.perf_counter() - started) * 1000,
                                documents=len(archive.documents),
                                searchable=sum(bool(d.get("searchable")) for d in archive.documents.values()))

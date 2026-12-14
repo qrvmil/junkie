@@ -1,0 +1,257 @@
+{
+  "source": "kt3/results/full-02.zip",
+  "files": [
+    "junkie/cases.jsonl",
+    "junkie/search.jsonl"
+  ],
+  "omitted": "Unrelated titles, filenames, full read lists, usage and response text",
+  "cases": [
+    {
+      "id": "E84",
+      "expected": {
+        "action": "search",
+        "relevant_doc_ids": [
+          "doc_054"
+        ],
+        "filters": {},
+        "order_by": "relevance",
+        "has_more": false,
+        "all_results_required": false,
+        "clarify_candidates": []
+      },
+      "model_steps": [
+        {
+          "purpose": "query",
+          "prompt_sha256": "f911342bbd087a546912bf1a5eacee24feceb1c82a5677a5a75bc5bf25cc4d57",
+          "input": {
+            "query": "the Ansible one",
+            "now": "2026-10-24T12:00:00+03:00",
+            "timezone": "Europe/Moscow",
+            "context": [
+              {
+                "role": "user",
+                "content": "Покажи инструкции по развёртыванию HDFS"
+              },
+              {
+                "role": "assistant",
+                "content": "Нашёл ручные инструкции и вариант с Ansible.",
+                "result_doc_ids": [
+                  "doc_051",
+                  "doc_053",
+                  "doc_054"
+                ]
+              }
+            ]
+          },
+          "output": {
+            "action": "search",
+            "query": "Ansible HDFS",
+            "filters": {},
+            "order_by": "relevance",
+            "open_first": true
+          }
+        },
+        {
+          "purpose": "choose",
+          "prompt_sha256": "4666a30e57241ce98052bc71af73d80e591ba5cc91190a0287f2574fd2178142",
+          "input": {
+            "query": "the Ansible one",
+            "search_terms": "Ansible HDFS",
+            "candidates": [
+              {
+                "doc_id": "doc_054",
+                "title": "046_README.md",
+                "filename": "046_README.md"
+              },
+              {
+                "doc_id": "doc_088"
+              },
+              {
+                "doc_id": "doc_053"
+              },
+              {
+                "doc_id": "doc_051"
+              },
+              {
+                "doc_id": "doc_052"
+              }
+            ]
+          },
+          "output": {
+            "action": "no_result"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "search_documents",
+          "arguments": {
+            "query": "Ansible HDFS",
+            "filters": {},
+            "order_by": "relevance",
+            "limit": 5
+          },
+          "status": "ok",
+          "duration_ms": 1.076014999966901
+        }
+      ],
+      "action": "no_result",
+      "result_doc_ids": [],
+      "has_more": null
+    },
+    {
+      "id": "E116",
+      "expected": {
+        "action": "search",
+        "relevant_doc_ids": [
+          "doc_075"
+        ],
+        "filters": {
+          "format": "pdf",
+          "source_type": "url"
+        },
+        "order_by": "relevance",
+        "has_more": false,
+        "all_results_required": true,
+        "clarify_candidates": []
+      },
+      "model_steps": [
+        {
+          "purpose": "query",
+          "prompt_sha256": "f911342bbd087a546912bf1a5eacee24feceb1c82a5677a5a75bc5bf25cc4d57",
+          "input": {
+            "query": "сохраненные ссылки в формате pdf",
+            "now": "2026-10-24T12:00:00+03:00",
+            "timezone": "Europe/Moscow",
+            "context": []
+          },
+          "output": {
+            "action": "search",
+            "query": "ссылки",
+            "filters": {
+              "format": "pdf",
+              "source_type": "url"
+            },
+            "order_by": "relevance",
+            "open_first": false
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "search_documents",
+          "arguments": {
+            "query": "ссылки",
+            "filters": {
+              "format": "pdf",
+              "source_type": "url"
+            },
+            "order_by": "relevance",
+            "limit": 5
+          },
+          "status": "ok",
+          "duration_ms": 0.32616499998994186
+        }
+      ],
+      "action": "no_result",
+      "result_doc_ids": [],
+      "has_more": false
+    },
+    {
+      "id": "E124",
+      "expected": {
+        "action": "clarify",
+        "relevant_doc_ids": [],
+        "filters": {},
+        "order_by": "relevance",
+        "has_more": false,
+        "all_results_required": false,
+        "clarify_candidates": [
+          "doc_049",
+          "doc_050",
+          "doc_055"
+        ]
+      },
+      "model_steps": [
+        {
+          "purpose": "query",
+          "prompt_sha256": "f911342bbd087a546912bf1a5eacee24feceb1c82a5677a5a75bc5bf25cc4d57",
+          "input": {
+            "query": "нужна инструкция по tailscale, открой ее",
+            "now": "2026-10-24T12:00:00+03:00",
+            "timezone": "Europe/Moscow",
+            "context": []
+          },
+          "output": {
+            "action": "search",
+            "query": "tailscale инструкция",
+            "filters": {},
+            "order_by": "relevance",
+            "open_first": true
+          }
+        },
+        {
+          "purpose": "choose",
+          "prompt_sha256": "4666a30e57241ce98052bc71af73d80e591ba5cc91190a0287f2574fd2178142",
+          "input": {
+            "query": "нужна инструкция по tailscale, открой ее",
+            "search_terms": "tailscale инструкция",
+            "candidates": [
+              {
+                "doc_id": "doc_049",
+                "title": "041_headscale-onboarding.md",
+                "filename": "041_headscale-onboarding.md"
+              },
+              {
+                "doc_id": "doc_055",
+                "title": "047_Проблема.md",
+                "filename": "047_Проблема.md"
+              },
+              {
+                "doc_id": "doc_050",
+                "title": "042_tailscale-guide-students.md",
+                "filename": "042_tailscale-guide-students.md"
+              },
+              {
+                "doc_id": "doc_032"
+              },
+              {
+                "doc_id": "doc_016"
+              }
+            ]
+          },
+          "output": {
+            "action": "open",
+            "doc_id": "doc_050"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "search_documents",
+          "arguments": {
+            "query": "tailscale инструкция",
+            "filters": {},
+            "order_by": "relevance",
+            "limit": 5
+          },
+          "status": "ok",
+          "duration_ms": 3.466102000004412
+        },
+        {
+          "name": "get_document",
+          "arguments": {
+            "doc_id": "doc_050"
+          },
+          "status": "ok",
+          "duration_ms": 0.08929900002385693
+        }
+      ],
+      "action": "search",
+      "result_doc_ids": [
+        "doc_050"
+      ],
+      "has_more": false
+    }
+  ]
+}

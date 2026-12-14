@@ -11,3 +11,6 @@ __pycache__/
 !/eval/heldout/heldout.age
 !/eval/heldout/manifest.json
 !/eval/heldout/README.md
+
+/.venv/
+/.ruff_cache/

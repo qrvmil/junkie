@@ -1,0 +1,1762 @@
+{
+  "full-01-b0": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 0.5714285714285714,
+      "sum_scored": 4.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 0.9142857142857144,
+      "sum_scored": 6.4,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 0.8095238095238095,
+      "sum_scored": 5.666666666666667,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "full-01-b1": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 0.5714285714285714,
+      "sum_scored": 4.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 0.9142857142857144,
+      "sum_scored": 6.4,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 0.8095238095238095,
+      "sum_scored": 5.666666666666667,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "full-01-junkie": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 0.8571428571428571,
+      "sum_scored": 6.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 0.9714285714285714,
+      "sum_scored": 6.8,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "full-02-junkie": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "G0-01": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "G0-02": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "G0-03": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "G1-01": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "G1-02": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "G1-03": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "L0-01": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 0.8571428571428571,
+      "sum_scored": 6.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 0.9714285714285714,
+      "sum_scored": 6.8,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "L0-02": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 0.8571428571428571,
+      "sum_scored": 6.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 0.9714285714285714,
+      "sum_scored": 6.8,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "L0-03": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "L1-01": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "L1-02": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  },
+  "L1-03": {
+    "ExtractionCoverage": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "IngestionSuccessRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Corrupted": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Format": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "InvalidInput/Size": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 1.0,
+      "eligible": 1,
+      "scored": 1,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/FullPassRate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCompleteness/mean": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/AddedDate": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Description": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Title": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "MetadataCorrectness/Topic": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    },
+    "TagRelevance": {
+      "status": "ok",
+      "value": 1.0,
+      "sum_scored": 7.0,
+      "eligible": 7,
+      "scored": 7,
+      "pending": 0,
+      "not_applicable": 0
+    }
+  }
+}

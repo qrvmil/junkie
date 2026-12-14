@@ -2,7 +2,7 @@
 
 Исполняемый прототип: локальный архив, поиск, открытие документа и добавление файла.
 Одна команда запускает B0, B1 или Junkie и считает метрики по сохранённым ответам.
-Telegram, постоянная БД и внешний файловый сервис пока не подключены.
+Состояние КТ3 хранится в памяти. В [КТ4](../kt4/README.md) появился отдельный режим с SQLite.
 
 [Архитектура, инструменты и состояние](ARCHITECTURE.md) ·
 [ADR-001](ADR-001.md) · [Оставшиеся задачи команды](REMAINING.md)
@@ -15,7 +15,8 @@ Telegram, постоянная БД и внешний файловый серв�
 Python 3.12, зависимости:
 
 ```sh
-python -m pip install -r eval/ingestion/requirements.txt
+uv sync --frozen --python 3.12
+source .venv/bin/activate
 python -m junkie.run --variant B1 --output-dir runs/b1 --ingestion-timeout-s 120 --scenarios
 ```
 

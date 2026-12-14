@@ -2,62 +2,46 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Разметка метаданных · Junkie</title>
+  <title>Проверка метаданных · Junkie</title>
   <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/ui/style.css">
   <script defer src="/ui/app.js"></script>
 </head>
 <body>
 <header>
-  <div class="brand"><img src="/mark.svg" alt="" width="34">Junkie</div>
-  <h1>Проверка метаданных</h1>
-  <div class="progress"><strong id="count"></strong><progress id="done" aria-label="Общий прогресс"></progress></div>
-  <input id="author" aria-label="Имя проверяющего" placeholder="Имя проверяющего" maxlength="96" autocomplete="name" required>
-  <button id="export" disabled title="Доступно после проверки всех значений">↓ Экспорт ZIP</button>
+  <div class="brand"><img src="/mark.svg" width="32" height="32" alt="">Junkie</div>
+  <span class="pagetitle">Разметка</span>
+  <div class="progress"><span id="count"></span><progress id="done" aria-label="Общий прогресс"></progress></div>
+  <button id="author" title="Изменить имя проверяющего">Указать имя</button>
+  <button id="export" hidden>Скачать ZIP</button>
 </header>
-<div id="notice" role="status" hidden></div>
-<main>
-  <section class="source">
-    <div class="top">
-      <label for="doc">Исходный документ</label>
-      <div class="file"><select id="doc"></select><a id="download" download title="Скачать оригинал" aria-label="Скачать оригинал">↓</a></div>
-      <div class="switch"><button id="quotes">Фрагменты</button><button id="text">Весь текст</button></div>
+<div id="notice" role="alert" hidden></div>
+<main hidden id="workspace">
+  <aside>
+    <div class="file">
+      <label id="docLabel" for="doc"></label>
+      <div class="line"><select id="doc" aria-label="Документ"></select><a id="download" download title="Скачать оригинал" aria-label="Скачать оригинал">↓</a></div>
     </div>
+    <div class="switch"><button id="quotes">Фрагменты</button><button id="text">Весь текст</button></div>
     <div id="fragments" class="scroll"></div>
     <div id="reader" hidden><input id="search" type="search" placeholder="Поиск по тексту" aria-label="Поиск по тексту"><div id="units" class="scroll"></div></div>
-  </section>
-  <section class="review">
-    <div class="top">
-      <div class="row"><label for="pick">Слепая оценка</label><span id="status"></span></div>
-      <div id="tabs" class="switch"></div>
-      <select id="pick" aria-label="Вариант для проверки"></select>
+  </aside>
+  <section>
+    <nav id="tabs" aria-label="Поля документа"></nav>
+    <div class="intro">
+      <h1 id="question"></h1>
+      <div id="rule"></div>
+      <p id="hint"></p>
     </div>
-    <div class="scroll" id="body">
-      <div id="value"></div>
-      <div id="rubric"></div>
-      <div id="tag" hidden>
-        <label for="concept">Общее понятие для синонимов</label>
-        <input id="concept" list="suggestions" placeholder="Выберите или введите понятие" maxlength="240">
-        <datalist id="suggestions"></datalist>
-        <div id="conceptList" class="chips"></div>
-      </div>
-      <fieldset><legend id="question"></legend>
-        <div class="choice">
-          <button id="yes" aria-pressed="false">✓ Да <kbd>1</kbd></button>
-          <button id="no" aria-pressed="false">× Нет <kbd>2</kbd></button>
-        </div>
-      </fieldset>
-      <label for="reason">Обоснование по источнику</label>
-      <textarea id="reason" placeholder="Укажите, что подтверждает оценку. Можно вставить цитату из фрагментов." rows="3" maxlength="3000"></textarea>
-      <div id="draft" aria-live="polite"></div>
-      <div id="conflict" hidden><p id="previous"></p><button id="restore">Мой черновик</button><button id="fresh">Сохранённая оценка</button></div>
-      <details><summary>Как проверять</summary>
-        <p>Проверьте смысл, дословное совпадение не нужно. Если значение искажает источник или упускает обязательное, выберите «Нет» и объясните почему.</p>
-        <p>Для каждого тега укажите понятие, даже если тег ошибочен. Синонимы одного документа должны получить одинаковое понятие. Предложенные варианты не исчерпывают допустимые ответы.</p>
-        <p id="method"></p>
-        <p>1 / 2 — да / нет вне поля ввода. Ctrl или ⌘ + Enter — сохранить. Черновики остаются в этом браузере, подтверждённые решения сохраняются на компьютере. Экспорт станет доступен после последней оценки.</p>
-      </details>
-    </div>
-    <footer><button id="prev" title="Предыдущее значение">← Назад</button><button id="skip">Пропустить</button><button id="save">Сохранить и далее →</button></footer>
+    <div id="list" class="scroll"></div>
+    <footer><span id="status" role="status"></span><button id="next" class="primary"></button></footer>
   </section>
 </main>
+<dialog id="nameDialog">
+  <h2>Как тебя подписать?</h2>
+  <p>Имя нужно один раз. Оно сохранится вместе с твоими оценками на этом компьютере.</p>
+  <form method="dialog" id="nameForm">
+    <input id="name" placeholder="Имя или ник" aria-label="Имя или ник" maxlength="96" required autofocus autocomplete="name">
+    <div class="line"><button type="button" id="cancel">Отмена</button><button class="primary" id="confirm">Продолжить</button></div>
+  </form>
+</dialog>
 </body></html>

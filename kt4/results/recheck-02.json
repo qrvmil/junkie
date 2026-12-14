@@ -1,0 +1,54 @@
+{
+  "source_commit": "305d6b4ce4db8e1573b943389190fd4444387b24",
+  "search_version": 3,
+  "trials": {
+    "Junkie-01": {
+      "requests": 140,
+      "recorded_model_replies": 163,
+      "changed_responses": [
+        "E92",
+        "E114"
+      ],
+      "hits": 112,
+      "searches": 116,
+      "correct_actions": 133,
+      "judge_tasks": 18,
+      "identical_judge_inputs": 18,
+      "overflow_cases": 15,
+      "five_distinct_and_more": 15,
+      "identical_passing_overflow_messages": 15
+    },
+    "Junkie-02": {
+      "requests": 140,
+      "recorded_model_replies": 160,
+      "changed_responses": [
+        "E92",
+        "E114"
+      ],
+      "hits": 110,
+      "searches": 116,
+      "correct_actions": 131,
+      "judge_tasks": 18,
+      "identical_judge_inputs": 18,
+      "overflow_cases": 15,
+      "five_distinct_and_more": 15,
+      "identical_passing_overflow_messages": 15
+    },
+    "Junkie-03": {
+      "requests": 140,
+      "recorded_model_replies": 160,
+      "changed_responses": [
+        "E92",
+        "E114"
+      ],
+      "hits": 113,
+      "searches": 116,
+      "correct_actions": 134,
+      "judge_tasks": 18,
+      "identical_judge_inputs": 18,
+      "overflow_cases": 15,
+      "five_distinct_and_more": 15,
+      "identical_passing_overflow_messages": 15
+    }
+  }
+}

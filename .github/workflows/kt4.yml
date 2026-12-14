@@ -1,0 +1,27 @@
+name: KT4 offline checks
+on:
+  pull_request:
+  push:
+    branches: [kt4/draft]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.13.15
+      - run: uv sync --locked
+      - name: Run unit tests without provider credentials
+        run: |
+          for suite in tests eval/kt3/tests eval/metrics eval/ingestion eval/annotation/scripts; do
+            uv run --frozen python -m unittest discover -s "$suite"
+          done

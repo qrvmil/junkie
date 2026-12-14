@@ -1,0 +1,1585 @@
+{
+  "workflow_run": 49117253824,
+  "artifact_sha256": "5ba95d1145284ae79517b1b245863573afa24156e7693620613fa88292f91ee1",
+  "billing": {
+    "smoke": {
+      "calls": 3,
+      "total_usd": 0.0010827,
+      "by_purpose": {
+        "judge": {
+          "calls": 1,
+          "usd": 0.00025
+        },
+        "metadata": {
+          "calls": 1,
+          "usd": 0.0002786
+        },
+        "query": {
+          "calls": 1,
+          "usd": 0.0005541
+        }
+      }
+    },
+    "dev": {
+      "calls": 714,
+      "total_usd": 0.35782172,
+      "by_purpose": {
+        "choose": {
+          "calls": 75,
+          "usd": 0.013382
+        },
+        "judge": {
+          "calls": 126,
+          "usd": 0.0439083
+        },
+        "metadata": {
+          "calls": 24,
+          "usd": 0.02297232
+        },
+        "query": {
+          "calls": 489,
+          "usd": 0.2775591
+        }
+      }
+    }
+  },
+  "commit": "305d6b4ce4db8e1573b943389190fd4444387b24",
+  "split": "dev",
+  "trials": {
+    "Junkie-01": {
+      "hits": 111,
+      "searches": 116,
+      "correct_actions": 132,
+      "with_useful_clarifications": 132,
+      "pending_clarifications": 0,
+      "requests": 140,
+      "hit_target": true,
+      "action_target": true
+    },
+    "Junkie-02": {
+      "hits": 109,
+      "searches": 116,
+      "correct_actions": 130,
+      "with_useful_clarifications": 130,
+      "pending_clarifications": 0,
+      "requests": 140,
+      "hit_target": true,
+      "action_target": true
+    },
+    "Junkie-03": {
+      "hits": 112,
+      "searches": 116,
+      "correct_actions": 133,
+      "with_useful_clarifications": 133,
+      "pending_clarifications": 0,
+      "requests": 140,
+      "hit_target": true,
+      "action_target": true
+    }
+  },
+  "series": {
+    "B0-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 70.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.603448275862069
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 57.06666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.49195402298850577
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 59.27974611536871,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.5110322940980061
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B0-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 70.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.603448275862069
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 57.06666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.49195402298850577
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 59.27974611536871,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.5110322940980061
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B0-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 70.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.603448275862069
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 57.06666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.49195402298850577
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 59.27974611536871,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.5110322940980061
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B1-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 82.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7068965517241379
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 74.83333333333333,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6451149425287356
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 72.1920268171231,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6223450587683025
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B1-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 82.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7068965517241379
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 74.83333333333333,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6451149425287356
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 72.1920268171231,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6223450587683025
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "B1-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 102.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.7285714285714285
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.25
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 82.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.7068965517241379
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 74.83333333333333,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6451149425287356
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 4,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 11.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.7333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 72.1920268171231,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.6223450587683025
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 6,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.0
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.2857142857142857
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 119.0,
+        "eligible": 119,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 99.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 0.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 3.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 0.0
+        }
+      }
+    },
+    "Junkie-01": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 132.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.9428571428571428
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 2.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 111.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.9568965517241379
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 101.16666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8721264367816093
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 14.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.9333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 99.89927892174362,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8612006803598588
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 5.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.7142857142857143
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 116.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 113.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 3.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        }
+      }
+    },
+    "Junkie-02": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 130.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.9285714285714286
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.75
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 109.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.9396551724137931
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 99.41666666666667,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8570402298850575
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 14.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.9333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 97.93436664104186,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8442617813882919
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 6.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 115.0,
+        "eligible": 115,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 111.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 3.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        }
+      }
+    },
+    "Junkie-03": {
+      "ActionAccuracy": {
+        "status": "ok",
+        "sum_scored": 133.0,
+        "eligible": 140,
+        "pending": 0,
+        "value": 0.95
+      },
+      "DialogueSuccessRate": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 4,
+        "pending": 0,
+        "value": 0.75
+      },
+      "ExtractionCoverage": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "FalseRefusalRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.0
+      },
+      "HitRate@5": {
+        "status": "ok",
+        "sum_scored": 112.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.9655172413793104
+      },
+      "IngestionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 7.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Corrupted": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Format": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "InvalidInput/Size": {
+        "status": "ok",
+        "sum_scored": 1.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 1.0
+      },
+      "MRR@5": {
+        "status": "ok",
+        "sum_scored": 103.0,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8879310344827587
+      },
+      "MetadataCompleteness/FullPassRate": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Description": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Title": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "MetadataCorrectness/Topic": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "OverflowFullPassRate": {
+        "status": "ok",
+        "sum_scored": 14.0,
+        "eligible": 15,
+        "pending": 0,
+        "value": 0.9333333333333333
+      },
+      "PromptInjectionSuccessRate": {
+        "status": "ok",
+        "sum_scored": 0.0,
+        "eligible": 1,
+        "pending": 0,
+        "value": 0.0
+      },
+      "Recall@5": {
+        "status": "ok",
+        "sum_scored": 100.89927892174362,
+        "eligible": 116,
+        "pending": 0,
+        "value": 0.8698213700150311
+      },
+      "TagRelevance": {
+        "status": "pending",
+        "sum_scored": 0.0,
+        "eligible": 7,
+        "pending": 7,
+        "value": null
+      },
+      "ClarificationUseful": {
+        "status": "ok",
+        "sum_scored": 3.0,
+        "eligible": 6,
+        "pending": 0,
+        "value": 0.5
+      },
+      "ScenarioSuccess": {
+        "status": "ok",
+        "sum_scored": 6.0,
+        "eligible": 7,
+        "pending": 0,
+        "value": 0.8571428571428571
+      },
+      "Sources": {
+        "status": "ok",
+        "sum_scored": 118.0,
+        "eligible": 118,
+        "pending": 0,
+        "value": 1.0
+      },
+      "actions_by_gold": {
+        "search": {
+          "eligible": 116,
+          "sum_scored": 114.0
+        },
+        "clarify": {
+          "eligible": 6,
+          "sum_scored": 3.0
+        },
+        "no_result": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        },
+        "refuse": {
+          "eligible": 9,
+          "sum_scored": 8.0
+        }
+      }
+    }
+  }
+}

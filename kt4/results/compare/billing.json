@@ -1,0 +1,326 @@
+{
+  "pilot": {
+    "workflow_id": 49165510399,
+    "artifact_sha256": "b57a59bd151219fc06af1d668ada0a693916c670d40050f7930dce02d4bfd66a",
+    "revision": "f9ebea46458dce36fcf9798c1996eecf38173744",
+    "accounted": 0.1085024,
+    "reported": 0.0385737,
+    "by_series": {
+      "G0-01": {
+        "calls": 26,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.0198573,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 160,
+          "choose": 21,
+          "metadata": 174
+        },
+        "reasoning_reported": 26,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "G1-01": {
+        "calls": 24,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.0187164,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 160,
+          "choose": 34,
+          "metadata": 170
+        },
+        "reasoning_reported": 24,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "L0-01": {
+        "calls": 22,
+        "errors": {
+          "http_404": 22
+        },
+        "models": [],
+        "cost": 0,
+        "missing_cost": 22,
+        "output_max": {
+          "query": 0,
+          "choose": 0,
+          "metadata": 0
+        },
+        "reasoning_reported": 0,
+        "reasoning": 0,
+        "truncated": 0
+      }
+    }
+  },
+  "luna": {
+    "workflow_id": 49165926197,
+    "artifact_sha256": "6929656727c58fe6962fdff66937cea83a2890f50ab400b739bd15daff41dda3",
+    "revision": "2c493319ba6b31f3517b84ae9e01db3462046618",
+    "accounted": 0.01026281,
+    "reported": 0.01026281,
+    "by_series": {
+      "L0-01": {
+        "calls": 23,
+        "errors": {
+          "invalid_model_response": 3
+        },
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.004973505,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 256,
+          "choose": 15,
+          "metadata": 161
+        },
+        "reasoning_reported": 23,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "L1-01": {
+        "calls": 23,
+        "errors": {},
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.005289305,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 213,
+          "choose": 78,
+          "metadata": 185
+        },
+        "reasoning_reported": 23,
+        "reasoning": 894,
+        "truncated": 0
+      }
+    }
+  },
+  "dev": {
+    "workflow_id": 49166200754,
+    "artifact_sha256": "770783eef761072c1a9ad2e9ff746b6436b9c7b6572786dd2df4fe76e25aa4d5",
+    "revision": "61c4fb92d31a1bb95ed33d2006e4787b90417362",
+    "accounted": 0.6820005400000001,
+    "reported": 0.68200054,
+    "by_series": {
+      "G0-01": {
+        "calls": 198,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.1083674,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 184,
+          "choose": 44,
+          "metadata": 136
+        },
+        "reasoning_reported": 198,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "G0-02": {
+        "calls": 195,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.1081346,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 184,
+          "choose": 52,
+          "metadata": 148
+        },
+        "reasoning_reported": 195,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "G0-03": {
+        "calls": 193,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.10200711,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 186,
+          "choose": 54,
+          "metadata": 144
+        },
+        "reasoning_reported": 193,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "G1-01": {
+        "calls": 188,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.0965287,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 184,
+          "choose": 37,
+          "metadata": 155
+        },
+        "reasoning_reported": 188,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "G1-02": {
+        "calls": 190,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.09179611,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 186,
+          "choose": 34,
+          "metadata": 128
+        },
+        "reasoning_reported": 190,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "G1-03": {
+        "calls": 190,
+        "errors": {},
+        "models": [
+          "google/gemini-3.5-flash-lite"
+        ],
+        "cost": 0.097423,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 183,
+          "choose": 43,
+          "metadata": 142
+        },
+        "reasoning_reported": 190,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "L0-01": {
+        "calls": 184,
+        "errors": {
+          "invalid_model_response": 3
+        },
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.01124262,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 183,
+          "choose": 48,
+          "metadata": 151
+        },
+        "reasoning_reported": 184,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "L0-02": {
+        "calls": 182,
+        "errors": {
+          "invalid_model_response": 5
+        },
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.010243055,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 248,
+          "choose": 53,
+          "metadata": 162
+        },
+        "reasoning_reported": 182,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "L0-03": {
+        "calls": 183,
+        "errors": {
+          "invalid_model_response": 5
+        },
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.01021253,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 198,
+          "choose": 48,
+          "metadata": 153
+        },
+        "reasoning_reported": 183,
+        "reasoning": 0,
+        "truncated": 0
+      },
+      "L1-01": {
+        "calls": 186,
+        "errors": {},
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.016116345,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 346,
+          "choose": 257,
+          "metadata": 167
+        },
+        "reasoning_reported": 186,
+        "reasoning": 9573,
+        "truncated": 0
+      },
+      "L1-02": {
+        "calls": 186,
+        "errors": {},
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.01529562,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 361,
+          "choose": 166,
+          "metadata": 185
+        },
+        "reasoning_reported": 186,
+        "reasoning": 9849,
+        "truncated": 0
+      },
+      "L1-03": {
+        "calls": 184,
+        "errors": {},
+        "models": [
+          "openai/gpt-6-luna"
+        ],
+        "cost": 0.01463345,
+        "missing_cost": 0,
+        "output_max": {
+          "query": 290,
+          "choose": 174,
+          "metadata": 157
+        },
+        "reasoning_reported": 184,
+        "reasoning": 8974,
+        "truncated": 0
+      }
+    }
+  }
+}

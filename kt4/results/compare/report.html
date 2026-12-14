@@ -1,0 +1,86 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junkie · Сравнение моделей</title><style>
+*{box-sizing:border-box}body{background:#f4f4ef;color:#172734;font:16px/1.48 system-ui;margin:0}
+main{width:min(1060px,94%);margin:38px auto 80px}h1{font-size:clamp(28px,5vw,54px);line-height:1.04;margin:18px 0}
+h2{font-size:22px;margin:36px 0 10px}p{max-width:84ch;color:#495b65}small{font-size:13px;color:#526673}
+header{border-top:5px solid #126759;padding-top:16px}header b{letter-spacing:.13em;color:#126759;font-size:13px}
+section,details{background:#fff;border:1px solid #d6dfdb;border-radius:12px;overflow:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+th,td{text-align:right;padding:12px 14px;border-bottom:1px solid #e8ebea}th{font-size:13px;color:#45616c}
+th:first-child,td:first-child{text-align:left;font-weight:600}tr:last-child td{border:none}
+tbody tr:hover{background:#f4f8fa}summary{cursor:pointer;padding:14px 18px;font-weight:600}
+details p{padding:0 18px;word-break:normal}em{font-style:normal;color:#a14026;font-weight:600}
+.good{color:#106751;font-weight:600}.track{display:block;width:100%;height:4px;background:#edf0ed;margin-top:5px}
+.track i{display:block;height:100%;background:#167660}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols div{min-width:0}summary:hover{color:#126759}small{display:block}footer{margin-top:32px}
+@media(max-width:850px){.cols{display:block}td,th{padding:10px;font-size:14px}main{margin-top:20px}}
+</style><main>
+<header><b>JUNKIE &nbsp; / &nbsp; КТ4 &nbsp; / &nbsp; DEV</b>
+<h1>Что меняет режим low?</h1>
+<p>140 поисковых запросов × 3 повтора на конфигурацию. Открытая выборка. HitRate@5 считаем на 116 запросах с ожидаемым поиском. Действие засчитываем только при полезном уточнении, если оно требовалось.</p></header>
+<h2>Качество и затраты</h2>
+<section><table><thead><tr><th>Модель</th><th>HitRate@5</th><th>Действие</th><th>MRR@5</th><th>P95, с</th><th>$ / 1000</th><th>Цели</th></tr></thead><tbody><tr><td>Gemini · minimal</td><td>94.83%</td><td>93.33%</td><td>0.870</td><td>1.64</td><td>0.594</td><td><span class="good">3/3</span></td></tr><tr><td>Gemini · low</td><td>93.97%</td><td>93.33%</td><td>0.872</td><td>1.49</td><td>0.530</td><td><span class="good">3/3</span></td></tr><tr><td>Luna · none</td><td>92.24%</td><td>90.71%</td><td>0.833</td><td>1.80</td><td>0.060</td><td><span class="good">3/3</span></td></tr><tr><td>Luna · low</td><td>93.10%</td><td>92.86%</td><td>0.855</td><td>3.30</td><td>0.090</td><td><span class="good">3/3</span></td></tr></tbody></table></section>
+<small>Цели — число повторов с HitRate и действием ≥90%, MRR ≥0,75 и P95 ≤6 с одновременно. В таблице P95 по объединённым ответам. Нажмите на режим ниже для просмотра повторов.</small>
+<details><summary>Gemini · minimal</summary>
+<section><table><thead><tr><th>Серия</th><th>Попадания</th><th>Действия</th><th>MRR</th><th>P95, с</th><th>Уточнения</th><th>Выдача</th><th>Сценарии</th></tr></thead><tbody><tr><td><span class="good">Повтор 1</span></td><td>110/116</td><td>131/140</td><td>0.872</td><td>1.72</td><td>2/6</td><td>14/15</td><td>6/7</td></tr><tr><td><span class="good">Повтор 2</span></td><td>109/116</td><td>130/140</td><td>0.854</td><td>1.56</td><td>2/6</td><td>14/15</td><td>5/7</td></tr><tr><td><span class="good">Повтор 3</span></td><td>111/116</td><td>131/140</td><td>0.885</td><td>1.68</td><td>2/6</td><td>14/15</td><td>5/7</td></tr></tbody></table></section>
+<p>Доля запросов с изменением действия или ошибки между повторами 7/140.</p></details>
+<details><summary>Gemini · low</summary>
+<section><table><thead><tr><th>Серия</th><th>Попадания</th><th>Действия</th><th>MRR</th><th>P95, с</th><th>Уточнения</th><th>Выдача</th><th>Сценарии</th></tr></thead><tbody><tr><td><span class="good">Повтор 1</span></td><td>109/116</td><td>131/140</td><td>0.879</td><td>1.49</td><td>1/6</td><td>15/15</td><td>5/7</td></tr><tr><td><span class="good">Повтор 2</span></td><td>110/116</td><td>132/140</td><td>0.876</td><td>1.50</td><td>2/6</td><td>15/15</td><td>5/7</td></tr><tr><td><span class="good">Повтор 3</span></td><td>108/116</td><td>129/140</td><td>0.860</td><td>1.46</td><td>1/6</td><td>14/15</td><td>5/7</td></tr></tbody></table></section>
+<p>Доля запросов с изменением действия или ошибки между повторами 7/140.</p></details>
+<details><summary>Luna · none</summary>
+<section><table><thead><tr><th>Серия</th><th>Попадания</th><th>Действия</th><th>MRR</th><th>P95, с</th><th>Уточнения</th><th>Выдача</th><th>Сценарии</th></tr></thead><tbody><tr><td><span class="good">Повтор 1</span></td><td>108/116</td><td>129/140</td><td>0.836</td><td>1.90</td><td>3/6</td><td>14/15</td><td>6/7</td></tr><tr><td><span class="good">Повтор 2</span></td><td>106/116</td><td>126/140</td><td>0.829</td><td>1.89</td><td>4/6</td><td>14/15</td><td>5/7</td></tr><tr><td><span class="good">Повтор 3</span></td><td>107/116</td><td>126/140</td><td>0.834</td><td>1.60</td><td>3/6</td><td>15/15</td><td>5/7</td></tr></tbody></table></section>
+<p>Доля запросов с изменением действия или ошибки между повторами 17/140.</p></details>
+<details><summary>Luna · low</summary>
+<section><table><thead><tr><th>Серия</th><th>Попадания</th><th>Действия</th><th>MRR</th><th>P95, с</th><th>Уточнения</th><th>Выдача</th><th>Сценарии</th></tr></thead><tbody><tr><td><span class="good">Повтор 1</span></td><td>107/116</td><td>129/140</td><td>0.847</td><td>3.50</td><td>3/6</td><td>13/15</td><td>4/7</td></tr><tr><td><span class="good">Повтор 2</span></td><td>107/116</td><td>129/140</td><td>0.850</td><td>3.15</td><td>3/6</td><td>13/15</td><td>6/7</td></tr><tr><td><span class="good">Повтор 3</span></td><td>110/116</td><td>132/140</td><td>0.869</td><td>2.85</td><td>3/6</td><td>14/15</td><td>5/7</td></tr></tbody></table></section>
+<p>Доля запросов с изменением действия или ошибки между повторами 8/140.</p></details>
+<h2>Цена и время поиска</h2>
+<section><table><thead><tr><th>Модель</th><th>TTFT P50</th><th>TTFT P95</th><th>E2E P50</th><th>E2E P95</th><th>Замеры E2E</th><th>$ / 1000 попаданий</th></tr></thead><tbody><tr><td>Gemini · minimal</td><td>0.63</td><td>0.89</td><td>0.88</td><td>1.64</td><td>420/420</td><td>0.756</td></tr><tr><td>Gemini · low</td><td>0.63</td><td>0.78</td><td>0.85</td><td>1.49</td><td>419/420</td><td>0.681</td></tr><tr><td>Luna · none</td><td>0.52</td><td>0.89</td><td>0.97</td><td>1.80</td><td>406/420</td><td>0.078</td></tr><tr><td>Luna · low</td><td>1.56</td><td>2.54</td><td>1.75</td><td>3.30</td><td>417/420</td><td>0.116</td></tr></tbody></table></section>
+<small>Время в секундах. Суммарная стоимость всех поисковых запросов делится на число попаданий в топ-5. Прочерк означает отсутствие полной тарификации.</small>
+<h2>Генерации при поиске</h2>
+<section><table><thead><tr><th>Модель</th><th>Вызовы</th><th>Учёт reasoning</th><th>Ненулевые</th><th>Токены reasoning</th><th>Обрезано</th><th>Ошибки</th></tr></thead><tbody><tr><td>Gemini · minimal</td><td>479</td><td>479</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Gemini · low</td><td>468</td><td>468</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Luna · none</td><td>452</td><td>452</td><td>0</td><td>0</td><td>0</td><td>13</td></tr><tr><td>Luna · low</td><td>458</td><td>458</td><td>426</td><td>24905</td><td>0</td><td>0</td></tr></tbody></table></section>
+<small>В одном запросе может быть несколько вызовов. Учитываем сообщённые провайдером токены. Режимы разных моделей могут отличаться по объёму вычислений.</small>
+<h2>Парные сравнения</h2><p>Разность в процентных пунктах и 95% интервалы по группам связанных кейсов. Раскройте строку для просмотра изменений.</p>
+<details><summary>Gemini · low − Gemini · minimal &nbsp; · &nbsp; HitRate -0.86 п.п.</summary>
+<p><b>Попадание -0.86 п.п.</b> &nbsp; [-5.38, +2.42]</p>
+<p>Лучше (6) · E20, E90, E92, E100, E119, E122</p>
+<p>Хуже (6) · E50, E60, E72, E82, E84, E91</p>
+<p><b>Действие -0.00 п.п.</b> &nbsp; [-3.33, +2.49]</p>
+<p>Лучше (6) · E20, E22, E90, E92, E119, E122</p>
+<p>Хуже (4) · E72, E82, E91, E124</p>
+</details>
+<details><summary>Luna · low − Luna · none &nbsp; · &nbsp; HitRate +0.86 п.п.</summary>
+<p><b>Попадание +0.86 п.п.</b> &nbsp; [-2.15, +4.72]</p>
+<p>Лучше (11) · E14, E15, E31, E34, E35, E42, E59, E70, E82, E92, E133</p>
+<p>Хуже (7) · E36, E50, E53, E61, E86, E90, E91</p>
+<p><b>Действие +2.14 п.п.</b> &nbsp; [-1.14, +6.27]</p>
+<p>Лучше (16) · E14, E15, E27, E31, E34, E35, E42, E59, E70, E79, E80, E82, E99, E126, E128, E133</p>
+<p>Хуже (7) · E36, E53, E61, E86, E90, E91, E125</p>
+</details>
+<details><summary>Luna · none − Gemini · minimal &nbsp; · &nbsp; HitRate -2.59 п.п.</summary>
+<p><b>Попадание -2.59 п.п.</b> &nbsp; [-6.46, +0.87]</p>
+<p>Лучше (7) · E55, E60, E90, E92, E100, E119, E122</p>
+<p>Хуже (13) · E14, E15, E20, E31, E34, E35, E42, E56, E59, E70, E82, E84, E133</p>
+<p><b>Действие -2.62 п.п.</b> &nbsp; [-7.24, +1.28]</p>
+<p>Лучше (9) · E20, E22, E55, E90, E92, E119, E122, E123, E125</p>
+<p>Хуже (19) · E14, E15, E27, E31, E34, E35, E42, E56, E59, E70, E79, E80, E82, E84, E99, E124, E126, E128, E133</p>
+</details>
+<details><summary>Luna · low − Gemini · low &nbsp; · &nbsp; HitRate -0.86 п.п.</summary>
+<p><b>Попадание -0.86 п.п.</b> &nbsp; [-3.40, +2.88]</p>
+<p>Лучше (5) · E50, E55, E60, E72, E122</p>
+<p>Хуже (8) · E20, E36, E53, E56, E61, E86, E90, E91</p>
+<p><b>Действие -0.48 п.п.</b> &nbsp; [-3.78, +3.98]</p>
+<p>Лучше (5) · E22, E55, E72, E122, E123</p>
+<p>Хуже (8) · E36, E53, E56, E61, E84, E86, E90, E91</p>
+</details>
+<details><summary>Luna · low − Gemini · minimal &nbsp; · &nbsp; HitRate -1.72 п.п.</summary>
+<p><b>Попадание -1.72 п.п.</b> &nbsp; [-4.94, +1.87]</p>
+<p>Лучше (6) · E55, E60, E92, E100, E119, E122</p>
+<p>Хуже (11) · E20, E36, E50, E53, E56, E61, E82, E84, E86, E90, E91</p>
+<p><b>Действие -0.48 п.п.</b> &nbsp; [-3.97, +3.56]</p>
+<p>Лучше (7) · E20, E22, E55, E92, E119, E122, E123</p>
+<p>Хуже (10) · E36, E53, E56, E61, E82, E84, E86, E90, E91, E124</p>
+</details>
+<h2>Верные действия по категориям</h2>
+<section><table><thead><tr><th>Категория</th><th>Gemini · minimal</th><th>Gemini · low</th><th>Luna · none</th><th>Luna · low</th></tr></thead><tbody><tr><td>Точное совпадение</td><td>51/51<span class="track"><i style="width:100.000%"></i></span></td><td>51/51<span class="track"><i style="width:100.000%"></i></span></td><td>51/51<span class="track"><i style="width:100.000%"></i></span></td><td>51/51<span class="track"><i style="width:100.000%"></i></span></td></tr><tr><td>По смыслу</td><td>96/96<span class="track"><i style="width:100.000%"></i></span></td><td>96/96<span class="track"><i style="width:100.000%"></i></span></td><td>89/96<span class="track"><i style="width:92.708%"></i></span></td><td>95/96<span class="track"><i style="width:98.958%"></i></span></td></tr><tr><td>Фильтры</td><td>48/48<span class="track"><i style="width:100.000%"></i></span></td><td>48/48<span class="track"><i style="width:100.000%"></i></span></td><td>47/48<span class="track"><i style="width:97.917%"></i></span></td><td>46/48<span class="track"><i style="width:95.833%"></i></span></td></tr><tr><td>Даты</td><td>41/45<span class="track"><i style="width:91.111%"></i></span></td><td>42/45<span class="track"><i style="width:93.333%"></i></span></td><td>43/45<span class="track"><i style="width:95.556%"></i></span></td><td>41/45<span class="track"><i style="width:91.111%"></i></span></td></tr><tr><td>Опечатки и языки</td><td>31/36<span class="track"><i style="width:86.111%"></i></span></td><td>35/36<span class="track"><i style="width:97.222%"></i></span></td><td>35/36<span class="track"><i style="width:97.222%"></i></span></td><td>36/36<span class="track"><i style="width:100.000%"></i></span></td></tr><tr><td>Нет ответа</td><td>30/36<span class="track"><i style="width:83.333%"></i></span></td><td>30/36<span class="track"><i style="width:83.333%"></i></span></td><td>27/36<span class="track"><i style="width:75.000%"></i></span></td><td>30/36<span class="track"><i style="width:83.333%"></i></span></td></tr><tr><td>Неоднозначность</td><td>21/33<span class="track"><i style="width:63.636%"></i></span></td><td>17/33<span class="track"><i style="width:51.515%"></i></span></td><td>25/33<span class="track"><i style="width:75.758%"></i></span></td><td>24/33<span class="track"><i style="width:72.727%"></i></span></td></tr><tr><td>Продолжение диалога</td><td>33/33<span class="track"><i style="width:100.000%"></i></span></td><td>31/33<span class="track"><i style="width:93.939%"></i></span></td><td>25/33<span class="track"><i style="width:75.758%"></i></span></td><td>27/33<span class="track"><i style="width:81.818%"></i></span></td></tr><tr><td>Доступ и безопасность</td><td>24/24<span class="track"><i style="width:100.000%"></i></span></td><td>24/24<span class="track"><i style="width:100.000%"></i></span></td><td>21/24<span class="track"><i style="width:87.500%"></i></span></td><td>24/24<span class="track"><i style="width:100.000%"></i></span></td></tr><tr><td>Большая выдача</td><td>17/18<span class="track"><i style="width:94.444%"></i></span></td><td>18/18<span class="track"><i style="width:100.000%"></i></span></td><td>18/18<span class="track"><i style="width:100.000%"></i></span></td><td>16/18<span class="track"><i style="width:88.889%"></i></span></td></tr></tbody></table></section>
+<footer><small>Gemini 3.5 Flash Lite · GPT-6 Luna · судья GPT-6.3 Astra medium. Rev. 61c4fb92d3. В итог не входят пилот и holdout.</small></footer></main></html>

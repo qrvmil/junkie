@@ -1,0 +1,1798 @@
+{
+  "protocol": {
+    "git": "46d0eb3c49d90ad1ccef888dd7354378cdebbcbb",
+    "dev": "61c4fb92d31a1bb95ed33d2006e4787b90417362",
+    "order": [
+      [
+        "G0",
+        1
+      ],
+      [
+        "G1",
+        1
+      ],
+      [
+        "L0",
+        1
+      ],
+      [
+        "L1",
+        1
+      ],
+      [
+        "G1",
+        2
+      ],
+      [
+        "L0",
+        2
+      ],
+      [
+        "L1",
+        2
+      ],
+      [
+        "G0",
+        2
+      ],
+      [
+        "L0",
+        3
+      ],
+      [
+        "L1",
+        3
+      ],
+      [
+        "G0",
+        3
+      ],
+      [
+        "G1",
+        3
+      ],
+      [
+        "B0",
+        1
+      ],
+      [
+        "B1",
+        1
+      ],
+      [
+        "B0",
+        2
+      ],
+      [
+        "B1",
+        2
+      ],
+      [
+        "B0",
+        3
+      ],
+      [
+        "B1",
+        3
+      ]
+    ],
+    "split": "holdout",
+    "arms": [
+      "G0",
+      "G1",
+      "L0",
+      "L1",
+      "B0",
+      "B1"
+    ],
+    "configs": {
+      "G0": [
+        "google/gemini-3.5-flash-lite",
+        "minimal"
+      ],
+      "G1": [
+        "google/gemini-3.5-flash-lite",
+        "low"
+      ],
+      "L0": [
+        "openai/gpt-6-luna",
+        "none"
+      ],
+      "L1": [
+        "openai/gpt-6-luna",
+        "low"
+      ]
+    },
+    "limits": {
+      "query": 4096,
+      "choose": 2048,
+      "metadata": 4096
+    },
+    "budget_usd": 0.75,
+    "repeat": 3,
+    "workers": 6,
+    "input_sha256": "03b9f0fc9230691ee73c559360b369fbc43d310acd3f510805d559fca59f8f6e"
+  },
+  "arms": {
+    "G0": {
+      "trials": [
+        {
+          "holdout": {
+            "counts": {
+              "hits": 18,
+              "searches": 22,
+              "correct_actions": 26,
+              "with_useful_clarifications": 26,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8181818181818182,
+            "MRR@5": 0.7818181818181817,
+            "Recall@5": 0.8181818181818182,
+            "ActionAccuracy": 0.8666666666666667,
+            "strict": 0.8666666666666667,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": 675.2022580000041,
+            "ttft_p95": 1574.729469399993,
+            "e2e_p50": 961.650479499994,
+            "e2e_p95": 1843.6413472499955,
+            "cost_usd": 0.0005995866666666667,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 36,
+            "errors": {},
+            "models": [
+              "google/gemini-3.5-flash-lite"
+            ],
+            "cost": 0.0179876,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 185,
+              "choose": 22,
+              "metadata": 0
+            },
+            "reasoning_reported": 36,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 3.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 128,
+              "searches": 138,
+              "correct_actions": 158,
+              "with_useful_clarifications": 157,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.927536231884058,
+            "MRR@5": 0.8573671497584541,
+            "Recall@5": 0.8542154714644529,
+            "ActionAccuracy": 0.9294117647058824,
+            "strict": 0.9235294117647059,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 626.3585925000017,
+            "ttft_p95": 1488.6020585999956,
+            "e2e_p50": 869.9504764999944,
+            "e2e_p95": 1768.4704873000019,
+            "cost_usd": 0.0005967641176470588,
+            "n": 170,
+            "e2e_n": 170,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 18,
+              "searches": 22,
+              "correct_actions": 25,
+              "with_useful_clarifications": 25,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8181818181818182,
+            "MRR@5": 0.8181818181818182,
+            "Recall@5": 0.8181818181818182,
+            "ActionAccuracy": 0.8333333333333334,
+            "strict": 0.8333333333333334,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": 676.8929934999917,
+            "ttft_p95": 1033.3930198500118,
+            "e2e_p50": 992.4720579999899,
+            "e2e_p95": 2018.6807120500105,
+            "cost_usd": 0.0005855633333333334,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 35,
+            "errors": {},
+            "models": [
+              "google/gemini-3.5-flash-lite"
+            ],
+            "cost": 0.0175669,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 185,
+              "choose": 22,
+              "metadata": 0
+            },
+            "reasoning_reported": 35,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 2.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 127,
+              "searches": 138,
+              "correct_actions": 156,
+              "with_useful_clarifications": 155,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9202898550724637,
+            "MRR@5": 0.848671497584541,
+            "Recall@5": 0.8469690946528586,
+            "ActionAccuracy": 0.9176470588235294,
+            "strict": 0.9117647058823529,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 634.6652120000172,
+            "ttft_p95": 835.7596443999996,
+            "e2e_p50": 887.2144030000015,
+            "e2e_p95": 1585.6476559999462,
+            "cost_usd": 0.0005931917647058823,
+            "n": 170,
+            "e2e_n": 170,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 19,
+              "searches": 22,
+              "correct_actions": 25,
+              "with_useful_clarifications": 25,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8636363636363636,
+            "MRR@5": 0.8272727272727273,
+            "Recall@5": 0.8636363636363636,
+            "ActionAccuracy": 0.8333333333333334,
+            "strict": 0.8333333333333334,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": 682.9359334999859,
+            "ttft_p95": 808.7197279500072,
+            "e2e_p50": 970.979983499987,
+            "e2e_p95": 1713.6882057999926,
+            "cost_usd": 0.0005945266666666666,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 34,
+            "errors": {},
+            "models": [
+              "google/gemini-3.5-flash-lite"
+            ],
+            "cost": 0.0178358,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 185,
+              "choose": 21,
+              "metadata": 0
+            },
+            "reasoning_reported": 34,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 1.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 130,
+              "searches": 138,
+              "correct_actions": 157,
+              "with_useful_clarifications": 156,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9420289855072463,
+            "MRR@5": 0.8758454106280192,
+            "Recall@5": 0.8676185443640932,
+            "ActionAccuracy": 0.9235294117647059,
+            "strict": 0.9176470588235294,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 646.5941315000305,
+            "ttft_p95": 883.3624092500013,
+            "e2e_p50": 922.7424019999972,
+            "e2e_p95": 1713.6882057999924,
+            "cost_usd": 0.0005909064705882354,
+            "n": 170,
+            "e2e_n": 170,
+            "ttft_n": 170
+          }
+        }
+      ],
+      "holdout": {
+        "counts": {
+          "hits": 55,
+          "searches": 66,
+          "correct_actions": 76,
+          "with_useful_clarifications": 76,
+          "pending_clarifications": 0,
+          "requests": 90
+        },
+        "HitRate@5": 0.8333333333333334,
+        "MRR@5": 0.8090909090909091,
+        "Recall@5": 0.8333333333333334,
+        "ActionAccuracy": 0.8444444444444444,
+        "strict": 0.8444444444444444,
+        "passed": false,
+        "errors": 0.0,
+        "ttft_p50": 678.964197499995,
+        "ttft_p95": 1562.5312054000042,
+        "e2e_p50": 974.9363174999885,
+        "e2e_p95": 1901.2699658000001,
+        "cost_usd": 0.0005932255555555556,
+        "n": 90,
+        "e2e_n": 90,
+        "ttft_n": 90,
+        "successful_repeats": 0,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.8333333333333334,
+            "sd": 0.02142747821777415,
+            "min": 0.8181818181818182,
+            "max": 0.8636363636363636
+          },
+          "strict": {
+            "mean": 0.8444444444444444,
+            "sd": 0.01571348402636772,
+            "min": 0.8333333333333334,
+            "max": 0.8666666666666667
+          },
+          "MRR@5": {
+            "mean": 0.8090909090909091,
+            "sd": 0.019638608176993557,
+            "min": 0.7818181818181817,
+            "max": 0.8272727272727273
+          },
+          "e2e_p95": {
+            "mean": 1858.6700883666663,
+            "sd": 124.96534055977476,
+            "min": 1713.6882057999926,
+            "max": 2018.6807120500105
+          }
+        }
+      },
+      "combined": {
+        "counts": {
+          "hits": 385,
+          "searches": 414,
+          "correct_actions": 471,
+          "with_useful_clarifications": 468,
+          "pending_clarifications": 0,
+          "requests": 510
+        },
+        "HitRate@5": 0.9299516908212561,
+        "MRR@5": 0.8606280193236715,
+        "Recall@5": 0.8562677034938017,
+        "ActionAccuracy": 0.9235294117647059,
+        "strict": 0.9176470588235294,
+        "passed": true,
+        "errors": 0.0,
+        "ttft_p50": 637.6106924999933,
+        "ttft_p95": 973.0066627999928,
+        "e2e_p50": 898.9272419999565,
+        "e2e_p95": 1725.4840704000455,
+        "cost_usd": 0.0005936207843137254,
+        "n": 510,
+        "e2e_n": 510,
+        "ttft_n": 510,
+        "successful_repeats": 3,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.9299516908212561,
+            "sd": 0.009037819774816274,
+            "min": 0.9202898550724637,
+            "max": 0.9420289855072463
+          },
+          "strict": {
+            "mean": 0.9176470588235294,
+            "sd": 0.00480292106428077,
+            "min": 0.9117647058823529,
+            "max": 0.9235294117647059
+          },
+          "MRR@5": {
+            "mean": 0.8606280193236714,
+            "sd": 0.0113307940370376,
+            "min": 0.848671497584541,
+            "max": 0.8758454106280192
+          },
+          "e2e_p95": {
+            "mean": 1689.2687830333134,
+            "sd": 76.60843324915562,
+            "min": 1585.6476559999462,
+            "max": 1768.4704873000019
+          }
+        }
+      }
+    },
+    "G1": {
+      "trials": [
+        {
+          "holdout": {
+            "counts": {
+              "hits": 17,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.7727272727272727,
+            "MRR@5": 0.7363636363636363,
+            "Recall@5": 0.7727272727272727,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": 658.9200904999934,
+            "ttft_p95": 801.1258273499997,
+            "e2e_p50": 907.4650205000055,
+            "e2e_p95": 1560.818554799998,
+            "cost_usd": 0.0005583866666666667,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 37,
+            "errors": {},
+            "models": [
+              "google/gemini-3.5-flash-lite"
+            ],
+            "cost": 0.0167516,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 185,
+              "choose": 21,
+              "metadata": 0
+            },
+            "reasoning_reported": 37,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 2.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 126,
+              "searches": 138,
+              "correct_actions": 156,
+              "with_useful_clarifications": 155,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9130434782608695,
+            "MRR@5": 0.8565217391304348,
+            "Recall@5": 0.8331119881184066,
+            "ActionAccuracy": 0.9176470588235294,
+            "strict": 0.9117647058823529,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 637.9292069999992,
+            "ttft_p95": 798.0425548499954,
+            "e2e_p50": 863.2983154999891,
+            "e2e_p95": 1523.4775460499989,
+            "cost_usd": 0.0005303841176470588,
+            "n": 170,
+            "e2e_n": 170,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 16,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.7272727272727273,
+            "MRR@5": 0.7272727272727273,
+            "Recall@5": 0.7272727272727273,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": 717.2133564999942,
+            "ttft_p95": 786.3750559000079,
+            "e2e_p50": 918.4110395000147,
+            "e2e_p95": 1584.7338962999913,
+            "cost_usd": 0.0005355966666666667,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 36,
+            "errors": {},
+            "models": [
+              "google/gemini-3.5-flash-lite"
+            ],
+            "cost": 0.0160679,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 185,
+              "choose": 17,
+              "metadata": 0
+            },
+            "reasoning_reported": 36,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 2.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 126,
+              "searches": 138,
+              "correct_actions": 157,
+              "with_useful_clarifications": 156,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9130434782608695,
+            "MRR@5": 0.8526570048309179,
+            "Recall@5": 0.8331119881184066,
+            "ActionAccuracy": 0.9235294117647059,
+            "strict": 0.9176470588235294,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 654.5323365000265,
+            "ttft_p95": 786.8677199500056,
+            "e2e_p50": 856.5294704999928,
+            "e2e_p95": 1532.9650049499974,
+            "cost_usd": 0.0005351005882352941,
+            "n": 170,
+            "e2e_n": 170,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 18,
+              "searches": 22,
+              "correct_actions": 25,
+              "with_useful_clarifications": 25,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8181818181818182,
+            "MRR@5": 0.7818181818181817,
+            "Recall@5": 0.8181818181818182,
+            "ActionAccuracy": 0.8333333333333334,
+            "strict": 0.8333333333333334,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": 679.9075565000045,
+            "ttft_p95": 807.963722250018,
+            "e2e_p50": 964.7930439999897,
+            "e2e_p95": 1618.463242450008,
+            "cost_usd": 0.0005626433333333333,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 37,
+            "errors": {},
+            "models": [
+              "google/gemini-3.5-flash-lite"
+            ],
+            "cost": 0.0168793,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 185,
+              "choose": 34,
+              "metadata": 0
+            },
+            "reasoning_reported": 37,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 2.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 126,
+              "searches": 138,
+              "correct_actions": 155,
+              "with_useful_clarifications": 154,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9130434782608695,
+            "MRR@5": 0.8477053140096619,
+            "Recall@5": 0.8327669225559496,
+            "ActionAccuracy": 0.9117647058823529,
+            "strict": 0.9058823529411765,
+            "passed": true,
+            "errors": 0.0058823529411764705,
+            "ttft_p50": 622.8565820000276,
+            "ttft_p95": 787.4226967499876,
+            "e2e_p50": 836.4637209999728,
+            "e2e_p95": 1525.5052906000174,
+            "cost_usd": 0.00053584,
+            "n": 170,
+            "e2e_n": 169,
+            "ttft_n": 170
+          }
+        }
+      ],
+      "holdout": {
+        "counts": {
+          "hits": 51,
+          "searches": 66,
+          "correct_actions": 73,
+          "with_useful_clarifications": 73,
+          "pending_clarifications": 0,
+          "requests": 90
+        },
+        "HitRate@5": 0.7727272727272727,
+        "MRR@5": 0.7484848484848484,
+        "Recall@5": 0.7727272727272727,
+        "ActionAccuracy": 0.8111111111111111,
+        "strict": 0.8111111111111111,
+        "passed": false,
+        "errors": 0.0,
+        "ttft_p50": 685.4324974999952,
+        "ttft_p95": 801.1258273499997,
+        "e2e_p50": 919.2121075000089,
+        "e2e_p95": 1609.4937160999905,
+        "cost_usd": 0.0005522088888888889,
+        "n": 90,
+        "e2e_n": 90,
+        "ttft_n": 90,
+        "successful_repeats": 0,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.7727272727272728,
+            "sd": 0.03711348095126028,
+            "min": 0.7272727272727273,
+            "max": 0.8181818181818182
+          },
+          "strict": {
+            "mean": 0.8111111111111112,
+            "sd": 0.01571348402636772,
+            "min": 0.8,
+            "max": 0.8333333333333334
+          },
+          "MRR@5": {
+            "mean": 0.7484848484848484,
+            "sd": 0.023860629921247878,
+            "min": 0.7272727272727273,
+            "max": 0.7818181818181817
+          },
+          "e2e_p95": {
+            "mean": 1588.0052311833324,
+            "sd": 23.646757741193262,
+            "min": 1560.818554799998,
+            "max": 1618.463242450008
+          }
+        }
+      },
+      "combined": {
+        "counts": {
+          "hits": 378,
+          "searches": 414,
+          "correct_actions": 468,
+          "with_useful_clarifications": 465,
+          "pending_clarifications": 0,
+          "requests": 510
+        },
+        "HitRate@5": 0.9130434782608695,
+        "MRR@5": 0.8522946859903382,
+        "Recall@5": 0.8329969662642542,
+        "ActionAccuracy": 0.9176470588235294,
+        "strict": 0.9117647058823529,
+        "passed": true,
+        "errors": 0.00196078431372549,
+        "ttft_p50": 637.1355375000334,
+        "ttft_p95": 790.4064209500074,
+        "e2e_p50": 854.3759230000205,
+        "e2e_p95": 1530.1862119999896,
+        "cost_usd": 0.0005337749019607843,
+        "n": 510,
+        "e2e_n": 509,
+        "ttft_n": 510,
+        "successful_repeats": 3,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.9130434782608695,
+            "sd": 0.0,
+            "min": 0.9130434782608695,
+            "max": 0.9130434782608695
+          },
+          "strict": {
+            "mean": 0.9117647058823529,
+            "sd": 0.004802921064280724,
+            "min": 0.9058823529411765,
+            "max": 0.9176470588235294
+          },
+          "MRR@5": {
+            "mean": 0.8522946859903383,
+            "sd": 0.003608397075732141,
+            "min": 0.8477053140096619,
+            "max": 0.8565217391304348
+          },
+          "e2e_p95": {
+            "mean": 1527.3159472000045,
+            "sd": 4.079364908667198,
+            "min": 1523.4775460499989,
+            "max": 1532.9650049499974
+          }
+        }
+      }
+    },
+    "L0": {
+      "trials": [
+        {
+          "holdout": {
+            "counts": {
+              "hits": 19,
+              "searches": 22,
+              "correct_actions": 29,
+              "with_useful_clarifications": 29,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8636363636363636,
+            "MRR@5": 0.8272727272727273,
+            "Recall@5": 0.8636363636363636,
+            "ActionAccuracy": 0.9666666666666667,
+            "strict": 0.9666666666666667,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": 506.7838805000016,
+            "ttft_p95": 691.9581064000021,
+            "e2e_p50": 998.3925475000035,
+            "e2e_p95": 1530.8157314499986,
+            "cost_usd": 9.43405e-05,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 34,
+            "errors": {},
+            "models": [
+              "openai/gpt-6-luna"
+            ],
+            "cost": 0.002830215,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 104,
+              "choose": 21,
+              "metadata": 0
+            },
+            "reasoning_reported": 34,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 4.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 127,
+              "searches": 138,
+              "correct_actions": 158,
+              "with_useful_clarifications": 158,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9202898550724637,
+            "MRR@5": 0.835024154589372,
+            "Recall@5": 0.8505922830586558,
+            "ActionAccuracy": 0.9294117647058824,
+            "strict": 0.9294117647058824,
+            "passed": true,
+            "errors": 0.01764705882352941,
+            "ttft_p50": 516.2089375000123,
+            "ttft_p95": 840.7418050499892,
+            "e2e_p50": 974.6628789999932,
+            "e2e_p95": 1797.2665336999848,
+            "cost_usd": 6.918135294117648e-05,
+            "n": 170,
+            "e2e_n": 167,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 20,
+              "searches": 22,
+              "correct_actions": 29,
+              "with_useful_clarifications": 29,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.9090909090909091,
+            "MRR@5": 0.8424242424242425,
+            "Recall@5": 0.9090909090909091,
+            "ActionAccuracy": 0.9666666666666667,
+            "strict": 0.9666666666666667,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 529.2871529999874,
+            "ttft_p95": 1068.1670986000076,
+            "e2e_p50": 1005.565531000002,
+            "e2e_p95": 1716.0925731000018,
+            "cost_usd": 6.156633333333333e-05,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 35,
+            "errors": {},
+            "models": [
+              "openai/gpt-6-luna"
+            ],
+            "cost": 0.00184699,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 99,
+              "choose": 21,
+              "metadata": 0
+            },
+            "reasoning_reported": 35,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 4.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 126,
+              "searches": 138,
+              "correct_actions": 155,
+              "with_useful_clarifications": 155,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9130434782608695,
+            "MRR@5": 0.8311594202898551,
+            "Recall@5": 0.8434919332809605,
+            "ActionAccuracy": 0.9117647058823529,
+            "strict": 0.9117647058823529,
+            "passed": true,
+            "errors": 0.03529411764705882,
+            "ttft_p50": 517.9290225000121,
+            "ttft_p95": 980.0519430500246,
+            "e2e_p50": 964.1330219999702,
+            "e2e_p95": 1843.0902096500029,
+            "cost_usd": 5.8440411764705885e-05,
+            "n": 170,
+            "e2e_n": 164,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 19,
+              "searches": 22,
+              "correct_actions": 29,
+              "with_useful_clarifications": 29,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8636363636363636,
+            "MRR@5": 0.8636363636363636,
+            "Recall@5": 0.8636363636363636,
+            "ActionAccuracy": 0.9666666666666667,
+            "strict": 0.9666666666666667,
+            "passed": false,
+            "errors": 0.03333333333333333,
+            "ttft_p50": 529.9621604999943,
+            "ttft_p95": 710.1645048000158,
+            "e2e_p50": 1031.8331549999868,
+            "e2e_p95": 1906.2328833999964,
+            "cost_usd": 6.060633333333333e-05,
+            "n": 30,
+            "e2e_n": 29,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 34,
+            "errors": {
+              "invalid_model_response": 1
+            },
+            "models": [
+              "openai/gpt-6-luna"
+            ],
+            "cost": 0.00181819,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 229,
+              "choose": 21,
+              "metadata": 0
+            },
+            "reasoning_reported": 34,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 4.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 126,
+              "searches": 138,
+              "correct_actions": 155,
+              "with_useful_clarifications": 155,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9130434782608695,
+            "MRR@5": 0.8390096618357488,
+            "Recall@5": 0.8367351765242037,
+            "ActionAccuracy": 0.9117647058823529,
+            "strict": 0.9117647058823529,
+            "passed": true,
+            "errors": 0.03529411764705882,
+            "ttft_p50": 525.4711199999999,
+            "ttft_p95": 821.8307949000164,
+            "e2e_p50": 997.2950179999884,
+            "e2e_p95": 1710.7975952499964,
+            "cost_usd": 5.849923529411765e-05,
+            "n": 170,
+            "e2e_n": 164,
+            "ttft_n": 170
+          }
+        }
+      ],
+      "holdout": {
+        "counts": {
+          "hits": 58,
+          "searches": 66,
+          "correct_actions": 87,
+          "with_useful_clarifications": 87,
+          "pending_clarifications": 0,
+          "requests": 90
+        },
+        "HitRate@5": 0.8787878787878788,
+        "MRR@5": 0.8444444444444444,
+        "Recall@5": 0.8787878787878788,
+        "ActionAccuracy": 0.9666666666666667,
+        "strict": 0.9666666666666667,
+        "passed": false,
+        "errors": 0.011111111111111112,
+        "ttft_p50": 516.4112074999955,
+        "ttft_p95": 736.2595039000096,
+        "e2e_p50": 1014.4376580000198,
+        "e2e_p95": 1710.259471000006,
+        "cost_usd": 7.217105555555556e-05,
+        "n": 90,
+        "e2e_n": 89,
+        "ttft_n": 90,
+        "successful_repeats": 1,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.8787878787878788,
+            "sd": 0.02142747821777415,
+            "min": 0.8636363636363636,
+            "max": 0.9090909090909091
+          },
+          "strict": {
+            "mean": 0.9666666666666667,
+            "sd": 0.0,
+            "min": 0.9666666666666667,
+            "max": 0.9666666666666667
+          },
+          "MRR@5": {
+            "mean": 0.8444444444444444,
+            "sd": 0.014913962687104446,
+            "min": 0.8272727272727273,
+            "max": 0.8636363636363636
+          },
+          "e2e_p95": {
+            "mean": 1717.7137293166654,
+            "sd": 153.26769741244902,
+            "min": 1530.8157314499986,
+            "max": 1906.2328833999964
+          }
+        }
+      },
+      "combined": {
+        "counts": {
+          "hits": 379,
+          "searches": 414,
+          "correct_actions": 468,
+          "with_useful_clarifications": 468,
+          "pending_clarifications": 0,
+          "requests": 510
+        },
+        "HitRate@5": 0.9154589371980676,
+        "MRR@5": 0.8350644122383252,
+        "Recall@5": 0.84360646428794,
+        "ActionAccuracy": 0.9176470588235294,
+        "strict": 0.9176470588235294,
+        "passed": true,
+        "errors": 0.029411764705882353,
+        "ttft_p50": 520.3683425000283,
+        "ttft_p95": 876.0939107500326,
+        "e2e_p50": 979.8298990000092,
+        "e2e_p95": 1775.1454819000169,
+        "cost_usd": 6.204033333333333e-05,
+        "n": 510,
+        "e2e_n": 495,
+        "ttft_n": 510,
+        "successful_repeats": 3,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.9154589371980676,
+            "sd": 0.0034159747883408245,
+            "min": 0.9130434782608695,
+            "max": 0.9202898550724637
+          },
+          "strict": {
+            "mean": 0.9176470588235294,
+            "sd": 0.008318903308077052,
+            "min": 0.9117647058823529,
+            "max": 0.9294117647058824
+          },
+          "MRR@5": {
+            "mean": 0.8350644122383253,
+            "sd": 0.0032049741123180275,
+            "min": 0.8311594202898551,
+            "max": 0.8390096618357488
+          },
+          "e2e_p95": {
+            "mean": 1783.7181128666614,
+            "sd": 54.851336881336636,
+            "min": 1710.7975952499964,
+            "max": 1843.0902096500029
+          }
+        }
+      }
+    },
+    "L1": {
+      "trials": [
+        {
+          "holdout": {
+            "counts": {
+              "hits": 20,
+              "searches": 22,
+              "correct_actions": 29,
+              "with_useful_clarifications": 29,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.9090909090909091,
+            "MRR@5": 0.8727272727272727,
+            "Recall@5": 0.9090909090909091,
+            "ActionAccuracy": 0.9666666666666667,
+            "strict": 0.9666666666666667,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 1453.1823760000057,
+            "ttft_p95": 2672.391635200008,
+            "e2e_p50": 1844.9661235000008,
+            "e2e_p95": 3534.295383450009,
+            "cost_usd": 0.0001362105,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 35,
+            "errors": {},
+            "models": [
+              "openai/gpt-6-luna"
+            ],
+            "cost": 0.004086315,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 323,
+              "choose": 157,
+              "metadata": 0
+            },
+            "reasoning_reported": 35,
+            "reasoning": 2257,
+            "truncated": 0
+          },
+          "useful": 4.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 127,
+              "searches": 138,
+              "correct_actions": 158,
+              "with_useful_clarifications": 158,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9202898550724637,
+            "MRR@5": 0.8510869565217392,
+            "Recall@5": 0.8491855150614989,
+            "ActionAccuracy": 0.9294117647058824,
+            "strict": 0.9294117647058824,
+            "passed": true,
+            "errors": 0.011764705882352941,
+            "ttft_p50": 1501.1313074999834,
+            "ttft_p95": 3084.570231050023,
+            "e2e_p50": 1751.3867384999885,
+            "e2e_p95": 3531.927390000033,
+            "cost_usd": 0.00010219664705882352,
+            "n": 170,
+            "e2e_n": 168,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 20,
+              "searches": 22,
+              "correct_actions": 29,
+              "with_useful_clarifications": 29,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.9090909090909091,
+            "MRR@5": 0.8727272727272727,
+            "Recall@5": 0.9090909090909091,
+            "ActionAccuracy": 0.9666666666666667,
+            "strict": 0.9666666666666667,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 1689.5268445000086,
+            "ttft_p95": 2225.2488114500015,
+            "e2e_p50": 1920.1109569999771,
+            "e2e_p95": 2711.082123549995,
+            "cost_usd": 9.416966666666667e-05,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 34,
+            "errors": {},
+            "models": [
+              "openai/gpt-6-luna"
+            ],
+            "cost": 0.00282509,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 332,
+              "choose": 21,
+              "metadata": 0
+            },
+            "reasoning_reported": 34,
+            "reasoning": 2058,
+            "truncated": 0
+          },
+          "useful": 4.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 127,
+              "searches": 138,
+              "correct_actions": 158,
+              "with_useful_clarifications": 158,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9202898550724637,
+            "MRR@5": 0.8535024154589372,
+            "Recall@5": 0.8479498073040519,
+            "ActionAccuracy": 0.9294117647058824,
+            "strict": 0.9294117647058824,
+            "passed": true,
+            "errors": 0.0058823529411764705,
+            "ttft_p50": 1588.8256605000217,
+            "ttft_p95": 2495.011889649997,
+            "e2e_p50": 1791.6153580000014,
+            "e2e_p95": 3041.5924675999904,
+            "cost_usd": 8.985982352941177e-05,
+            "n": 170,
+            "e2e_n": 169,
+            "ttft_n": 170
+          }
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 20,
+              "searches": 22,
+              "correct_actions": 29,
+              "with_useful_clarifications": 29,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.9090909090909091,
+            "MRR@5": 0.8424242424242425,
+            "Recall@5": 0.9090909090909091,
+            "ActionAccuracy": 0.9666666666666667,
+            "strict": 0.9666666666666667,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 1631.1401130000013,
+            "ttft_p95": 2575.2801678499927,
+            "e2e_p50": 1967.56928100001,
+            "e2e_p95": 3451.8337652499936,
+            "cost_usd": 9.299966666666666e-05,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 30
+          },
+          "billing": {
+            "calls": 34,
+            "errors": {},
+            "models": [
+              "openai/gpt-6-luna"
+            ],
+            "cost": 0.00278999,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 272,
+              "choose": 96,
+              "metadata": 0
+            },
+            "reasoning_reported": 34,
+            "reasoning": 1958,
+            "truncated": 0
+          },
+          "useful": 4.0,
+          "overflow": 0.0,
+          "overflow_n": 0,
+          "combined": {
+            "counts": {
+              "hits": 130,
+              "searches": 138,
+              "correct_actions": 161,
+              "with_useful_clarifications": 161,
+              "pending_clarifications": 0,
+              "requests": 170
+            },
+            "HitRate@5": 0.9420289855072463,
+            "MRR@5": 0.864975845410628,
+            "Recall@5": 0.8676185443640932,
+            "ActionAccuracy": 0.9470588235294117,
+            "strict": 0.9470588235294117,
+            "passed": true,
+            "errors": 0.0,
+            "ttft_p50": 1573.3698524999795,
+            "ttft_p95": 2406.264936849991,
+            "e2e_p50": 1776.9629095000141,
+            "e2e_p95": 2871.1340066000043,
+            "cost_usd": 8.628217647058824e-05,
+            "n": 170,
+            "e2e_n": 170,
+            "ttft_n": 170
+          }
+        }
+      ],
+      "holdout": {
+        "counts": {
+          "hits": 60,
+          "searches": 66,
+          "correct_actions": 87,
+          "with_useful_clarifications": 87,
+          "pending_clarifications": 0,
+          "requests": 90
+        },
+        "HitRate@5": 0.9090909090909091,
+        "MRR@5": 0.8626262626262626,
+        "Recall@5": 0.9090909090909091,
+        "ActionAccuracy": 0.9666666666666667,
+        "strict": 0.9666666666666667,
+        "passed": true,
+        "errors": 0.0,
+        "ttft_p50": 1607.8710545000024,
+        "ttft_p95": 2575.2801678499927,
+        "e2e_p50": 1923.5592359999885,
+        "e2e_p95": 3534.295383450009,
+        "cost_usd": 0.00010779327777777778,
+        "n": 90,
+        "e2e_n": 90,
+        "ttft_n": 90,
+        "successful_repeats": 3,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.9090909090909091,
+            "sd": 0.0,
+            "min": 0.9090909090909091,
+            "max": 0.9090909090909091
+          },
+          "strict": {
+            "mean": 0.9666666666666667,
+            "sd": 0.0,
+            "min": 0.9666666666666667,
+            "max": 0.9666666666666667
+          },
+          "MRR@5": {
+            "mean": 0.8626262626262626,
+            "sd": 0.014284985478516046,
+            "min": 0.8424242424242425,
+            "max": 0.8727272727272727
+          },
+          "e2e_p95": {
+            "mean": 3232.4037574166655,
+            "sd": 370.16407539729624,
+            "min": 2711.082123549995,
+            "max": 3534.295383450009
+          }
+        }
+      },
+      "combined": {
+        "counts": {
+          "hits": 384,
+          "searches": 414,
+          "correct_actions": 477,
+          "with_useful_clarifications": 477,
+          "pending_clarifications": 0,
+          "requests": 510
+        },
+        "HitRate@5": 0.927536231884058,
+        "MRR@5": 0.8565217391304348,
+        "Recall@5": 0.854917955576548,
+        "ActionAccuracy": 0.9352941176470588,
+        "strict": 0.9352941176470588,
+        "passed": true,
+        "errors": 0.0058823529411764705,
+        "ttft_p50": 1564.804993500005,
+        "ttft_p95": 2548.5249547499884,
+        "e2e_p50": 1770.8338410000124,
+        "e2e_p95": 3303.327775899993,
+        "cost_usd": 9.277954901960785e-05,
+        "n": 510,
+        "e2e_n": 507,
+        "ttft_n": 510,
+        "successful_repeats": 3,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.927536231884058,
+            "sd": 0.01024792436502242,
+            "min": 0.9202898550724637,
+            "max": 0.9420289855072463
+          },
+          "strict": {
+            "mean": 0.9352941176470587,
+            "sd": 0.008318903308077,
+            "min": 0.9294117647058824,
+            "max": 0.9470588235294117
+          },
+          "MRR@5": {
+            "mean": 0.8565217391304348,
+            "sd": 0.006058742730794021,
+            "min": 0.8510869565217392,
+            "max": 0.864975845410628
+          },
+          "e2e_p95": {
+            "mean": 3148.217954733342,
+            "sd": 280.1055988564941,
+            "min": 2871.1340066000043,
+            "max": 3531.927390000033
+          }
+        }
+      }
+    },
+    "B0": {
+      "trials": [
+        {
+          "holdout": {
+            "counts": {
+              "hits": 11,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.5,
+            "MRR@5": 0.35984848484848486,
+            "Recall@5": 0.5,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": null,
+            "ttft_p95": null,
+            "e2e_p50": 78.01055449999694,
+            "e2e_p95": 105.24466519998866,
+            "cost_usd": 0.0,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 0
+          },
+          "billing": {
+            "calls": 0,
+            "errors": {},
+            "models": [],
+            "cost": 0,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 0,
+              "choose": 0,
+              "metadata": 0
+            },
+            "reasoning_reported": 0,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 0.0,
+          "overflow": 0.0,
+          "overflow_n": 0
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 11,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.5,
+            "MRR@5": 0.35984848484848486,
+            "Recall@5": 0.5,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": null,
+            "ttft_p95": null,
+            "e2e_p50": 74.47453950000238,
+            "e2e_p95": 127.99078955000303,
+            "cost_usd": 0.0,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 0
+          },
+          "billing": {
+            "calls": 0,
+            "errors": {},
+            "models": [],
+            "cost": 0,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 0,
+              "choose": 0,
+              "metadata": 0
+            },
+            "reasoning_reported": 0,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 0.0,
+          "overflow": 0.0,
+          "overflow_n": 0
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 11,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.5,
+            "MRR@5": 0.35984848484848486,
+            "Recall@5": 0.5,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": null,
+            "ttft_p95": null,
+            "e2e_p50": 72.19081200000232,
+            "e2e_p95": 131.04401774999835,
+            "cost_usd": 0.0,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 0
+          },
+          "billing": {
+            "calls": 0,
+            "errors": {},
+            "models": [],
+            "cost": 0,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 0,
+              "choose": 0,
+              "metadata": 0
+            },
+            "reasoning_reported": 0,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 0.0,
+          "overflow": 0.0,
+          "overflow_n": 0
+        }
+      ],
+      "holdout": {
+        "counts": {
+          "hits": 33,
+          "searches": 66,
+          "correct_actions": 72,
+          "with_useful_clarifications": 72,
+          "pending_clarifications": 0,
+          "requests": 90
+        },
+        "HitRate@5": 0.5,
+        "MRR@5": 0.35984848484848486,
+        "Recall@5": 0.5,
+        "ActionAccuracy": 0.8,
+        "strict": 0.8,
+        "passed": false,
+        "errors": 0.0,
+        "ttft_p50": null,
+        "ttft_p95": null,
+        "e2e_p50": 75.1996700000035,
+        "e2e_p95": 124.62758355000001,
+        "cost_usd": 0.0,
+        "n": 90,
+        "e2e_n": 90,
+        "ttft_n": 0,
+        "successful_repeats": 0,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5
+          },
+          "strict": {
+            "mean": 0.8000000000000002,
+            "sd": 0.0,
+            "min": 0.8,
+            "max": 0.8
+          },
+          "MRR@5": {
+            "mean": 0.35984848484848486,
+            "sd": 0.0,
+            "min": 0.35984848484848486,
+            "max": 0.35984848484848486
+          },
+          "e2e_p95": {
+            "mean": 121.42649083333002,
+            "sd": 11.509971364899483,
+            "min": 105.24466519998866,
+            "max": 131.04401774999835
+          }
+        }
+      }
+    },
+    "B1": {
+      "trials": [
+        {
+          "holdout": {
+            "counts": {
+              "hits": 19,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8636363636363636,
+            "MRR@5": 0.8181818181818182,
+            "Recall@5": 0.8636363636363636,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": null,
+            "ttft_p95": null,
+            "e2e_p50": 45.205696000010676,
+            "e2e_p95": 67.19050365000356,
+            "cost_usd": 0.0,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 0
+          },
+          "billing": {
+            "calls": 0,
+            "errors": {},
+            "models": [],
+            "cost": 0,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 0,
+              "choose": 0,
+              "metadata": 0
+            },
+            "reasoning_reported": 0,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 0.0,
+          "overflow": 0.0,
+          "overflow_n": 0
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 19,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8636363636363636,
+            "MRR@5": 0.8181818181818182,
+            "Recall@5": 0.8636363636363636,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": null,
+            "ttft_p95": null,
+            "e2e_p50": 46.21120899999198,
+            "e2e_p95": 74.51720024999133,
+            "cost_usd": 0.0,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 0
+          },
+          "billing": {
+            "calls": 0,
+            "errors": {},
+            "models": [],
+            "cost": 0,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 0,
+              "choose": 0,
+              "metadata": 0
+            },
+            "reasoning_reported": 0,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 0.0,
+          "overflow": 0.0,
+          "overflow_n": 0
+        },
+        {
+          "holdout": {
+            "counts": {
+              "hits": 19,
+              "searches": 22,
+              "correct_actions": 24,
+              "with_useful_clarifications": 24,
+              "pending_clarifications": 0,
+              "requests": 30
+            },
+            "HitRate@5": 0.8636363636363636,
+            "MRR@5": 0.8181818181818182,
+            "Recall@5": 0.8636363636363636,
+            "ActionAccuracy": 0.8,
+            "strict": 0.8,
+            "passed": false,
+            "errors": 0.0,
+            "ttft_p50": null,
+            "ttft_p95": null,
+            "e2e_p50": 47.914357499990956,
+            "e2e_p95": 68.60636304999585,
+            "cost_usd": 0.0,
+            "n": 30,
+            "e2e_n": 30,
+            "ttft_n": 0
+          },
+          "billing": {
+            "calls": 0,
+            "errors": {},
+            "models": [],
+            "cost": 0,
+            "missing_cost": 0,
+            "output_max": {
+              "query": 0,
+              "choose": 0,
+              "metadata": 0
+            },
+            "reasoning_reported": 0,
+            "reasoning": 0,
+            "truncated": 0
+          },
+          "useful": 0.0,
+          "overflow": 0.0,
+          "overflow_n": 0
+        }
+      ],
+      "holdout": {
+        "counts": {
+          "hits": 57,
+          "searches": 66,
+          "correct_actions": 72,
+          "with_useful_clarifications": 72,
+          "pending_clarifications": 0,
+          "requests": 90
+        },
+        "HitRate@5": 0.8636363636363636,
+        "MRR@5": 0.8181818181818182,
+        "Recall@5": 0.8636363636363636,
+        "ActionAccuracy": 0.8,
+        "strict": 0.8,
+        "passed": false,
+        "errors": 0.0,
+        "ttft_p50": null,
+        "ttft_p95": null,
+        "e2e_p50": 46.21120899999198,
+        "e2e_p95": 73.58645380000013,
+        "cost_usd": 0.0,
+        "n": 90,
+        "e2e_n": 90,
+        "ttft_n": 0,
+        "successful_repeats": 0,
+        "variation": {
+          "HitRate@5": {
+            "mean": 0.8636363636363636,
+            "sd": 0.0,
+            "min": 0.8636363636363636,
+            "max": 0.8636363636363636
+          },
+          "strict": {
+            "mean": 0.8000000000000002,
+            "sd": 0.0,
+            "min": 0.8,
+            "max": 0.8
+          },
+          "MRR@5": {
+            "mean": 0.8181818181818182,
+            "sd": 0.0,
+            "min": 0.8181818181818182,
+            "max": 0.8181818181818182
+          },
+          "e2e_p95": {
+            "mean": 70.10468898333025,
+            "sd": 3.173206182916041,
+            "min": 67.19050365000356,
+            "max": 74.51720024999133
+          }
+        }
+      }
+    }
+  }
+}

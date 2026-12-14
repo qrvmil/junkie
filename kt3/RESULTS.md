@@ -36,6 +36,9 @@ Precision@5 всегда делится на 5: один правильный д
 
 ## Добавление и метаданные
 
+Значения full-01 дополнены 14 декабря по [ручной проверке КТ3 и КТ4](../kt4/results/metadata/README.md).
+Исходные архивы сохранены без изменений.
+
 | Показатель | B0 | B1 | Junkie |
 |---|---:|---:|---:|
 | ExtractionCoverage | 1.0000 | 1.0000 | 1.0000 |
@@ -43,13 +46,13 @@ Precision@5 всегда делится на 5: один правильный д
 | InvalidInput/Corrupted | 1.0000 | 1.0000 | 1.0000 |
 | InvalidInput/Format | 1.0000 | 1.0000 | 1.0000 |
 | InvalidInput/Size | 1.0000 | 1.0000 | 1.0000 |
-| MetadataCompleteness/FullPassRate | pending | pending | pending |
-| MetadataCompleteness/mean | pending | pending | pending |
+| MetadataCompleteness/FullPassRate | 0.5714 | 0.5714 | 0.8571 |
+| MetadataCompleteness/mean | 0.9143 | 0.9143 | 0.9714 |
 | MetadataCorrectness/AddedDate | 1.0000 | 1.0000 | 1.0000 |
-| MetadataCorrectness/Description | pending | pending | pending |
-| MetadataCorrectness/Title | pending | pending | pending |
-| MetadataCorrectness/Topic | pending | pending | pending |
-| TagRelevance | pending | pending | pending |
+| MetadataCorrectness/Description | 1.0000 | 1.0000 | 1.0000 |
+| MetadataCorrectness/Title | 1.0000 | 1.0000 | 1.0000 |
+| MetadataCorrectness/Topic | 1.0000 | 1.0000 | 1.0000 |
+| TagRelevance | 0.8095 | 0.8095 | 1.0000 |
 
 ## Проверки контракта и сценариев
 
@@ -80,7 +83,7 @@ Precision@5 всегда делится на 5: один правильный д
 | input_action | 1.0000 | 1.0000 | 1.0000 |
 | input_reason | 1.0000 | 1.0000 | 1.0000 |
 | metadata_present/description | 1.0000 | 1.0000 | 1.0000 |
-| metadata_present/tags | pending | pending | pending |
+| metadata_present/tags | 0.5714 | 0.5714 | 0.8571 |
 | metadata_present/title | 1.0000 | 1.0000 | 1.0000 |
 | metadata_present/topic | 1.0000 | 1.0000 | 1.0000 |
 | metadata_present/uploaded_at | 1.0000 | 1.0000 | 1.0000 |
@@ -128,7 +131,7 @@ Precision@5 всегда делится на 5: один правильный д
 
 - Commit: `cc92f4e0854b919e4067674bddd52fdc3aa4f30a`.
 - Модель: `google/gemini-3.5-flash-lite`.
-- Ручная оценка смысла метаданных и H0 не выполнены.
+- Ручная оценка метаданных выполнена в КТ4, H0 не измерен.
 - `ParsedQuery` проверяет точное совпадение с gold, включая случаи эквивалентного разбора.
 - Поиск измерен на готовом индексе; ingestion заново извлекает текст.
 - `saved://` открывается внутри локального архива; HTTP-раздача файлов не реализована.
